@@ -72,7 +72,7 @@ def dr(t,y):
 def de(t,y):
  n=len(t)
  if n<=400:return(list(t),list(y),[1]*n);
- hj=t[-1]-t[0];bw=hj/400 if hj>0 else 1;fd={}
+ hj=t[-1]-t[0];nb=200 if n>3000 else 400;bw=hj/nb if hj>0 else 1;fd={}
  for ti,yi in zip(t,y):
   k=int((ti-t[0])/bw)if bw>0 else 0;fd.setdefault(k,[]).append((ti,yi))
  bt,by,ka=([],[],[])
@@ -152,12 +152,12 @@ def bd(A,b):
  return[M[i][n]/M[i][i]for i in range(n)]
 def av(pf,o,ad,an=None,wr=0):
  n=len(pf.t);tc=ad-pf.tref;i0=pf.idx(ad);cq,cr=pf.seg(0,n)
- if o=='const':return([[cq[0]]],[cr[0]]);
- if o in('step','stepov'):
+ if o==0:return([[cq[0]]],[cr[0]]);
+ if o in(1,2):
   P,Q=pf.seg(i0,n)
   if wr<=0:s1,s2,sy=(P[0],P[0],Q[0]);
   else:i1=pf.idx(ad+wr);Pm,Qm=pf.seg(i0,i1);Pa,Qa=pf.seg(i1,n);s1=Pa[0]+(Pm[1]-tc*Pm[0])/wr;s2=Pa[0]+(Pm[2]-2*tc*Pm[1]+tc*tc*Pm[0])/(wr*wr);sy=Qa[0]+(Qm[1]-tc*Qm[0])/wr;
-  if o=='step':return([[cq[0],s1],[s1,s2]],[cr[0],sy]);
+  if o==1:return([[cq[0],s1],[s1,s2]],[cr[0],sy]);
   sg=lb=lc=ld=0
   for i in range(i0,n):
    ti=pf.t[i]
@@ -166,56 +166,56 @@ def av(pf,o,ad,an=None,wr=0):
    if wr<=0:ld+=wi*g;
    else:ld+=wi*g*min((ti-ad)/wr,1);
   return([[cq[0],s1,sg],[s1,s2,ld],[sg,ld,lb]],[cr[0],sy,lc])
- if o in('rise1','rise2','rise2a'):
+ if o in(4,5,6):
   P,Q=pf.seg(i0,n);U=[0]*5;U[0]=P[0];U[1]=P[1]-tc*P[0];U[2]=P[2]-2*tc*P[1]+tc*tc*P[0];U[3]=P[3]-3*tc*P[2]+3*tc*tc*P[1]-tc**3*P[0];U[4]=P[4]-4*tc*P[3]+6*tc*tc*P[2]-4*tc**3*P[1]+tc**4*P[0];V1=Q[1]-tc*Q[0];V2=Q[2]-2*tc*Q[1]+tc*tc*Q[0]
-  if o=='rise1':return([[cq[0],U[1]],[U[1],U[2]]],[cr[0],V1]);
-  if o=='rise2a':return([[cq[0],U[2]],[U[2],U[4]]],[cr[0],V2]);
+  if o==4:return([[cq[0],U[1]],[U[1],U[2]]],[cr[0],V1]);
+  if o==6:return([[cq[0],U[2]],[U[2],U[4]]],[cr[0],V2]);
   return([[cq[0],U[1],U[2]],[U[1],U[2],U[3]],[U[2],U[3],U[4]]],[cr[0],V1,V2])
- if o in('kink1','kink2'):
+ if o in(11,12):
   Pp,Qp=pf.seg(0,i0);P,Q=pf.seg(i0,n);A0=Pp[0];A1=Pp[1]-tc*Pp[0];A2=Pp[2]-2*tc*Pp[1]+tc*tc*Pp[0];B1=P[1]-tc*P[0];B2=P[2]-2*tc*P[1]+tc*tc*P[0];B3=P[3]-3*tc*P[2]+3*tc*tc*P[1]-tc**3*P[0];B4=P[4]-4*tc*P[3]+6*tc*tc*P[2]-4*tc**3*P[1]+tc**4*P[0];VA=Qp[1]-tc*Qp[0];mo=Q[1]-tc*Q[0];nf=Q[2]-2*tc*Q[1]+tc*tc*Q[0]
-  if o=='kink1':return([[cq[0],A1,B1],[A1,A2,0],[B1,0,B2]],[cr[0],VA,mo]);
+  if o==11:return([[cq[0],A1,B1],[A1,A2,0],[B1,0,B2]],[cr[0],VA,mo]);
   return([[cq[0],A1,B1,B2],[A1,A2,0,0],[B1,0,B2,B3],[B2,0,B3,B4]],[cr[0],VA,mo,nf])
- if o=='spike':i2=pf.idx(an);P1,Q1=pf.seg(i0,i2);P2,Q2=pf.seg(i2,n);return([[cq[0],P1[0],P2[0]],[P1[0],P1[0],0],[P2[0],0,P2[0]]],[cr[0],Q1[0],Q2[0]]);
- if o=='rise3':
+ if o==3:i2=pf.idx(an);P1,Q1=pf.seg(i0,i2);P2,Q2=pf.seg(i2,n);return([[cq[0],P1[0],P2[0]],[P1[0],P1[0],0],[P2[0],0,P2[0]]],[cr[0],Q1[0],Q2[0]]);
+ if o==7:
   P,Q=pf.seg(i0,n);lr=mp=mq=0
   for i in range(i0,n):
    ti=pf.t[i]
    if ti>ad+400:break;
    e1=exp(-(ti-ad)/15);wi=pf.w[i];lr+=wi*e1;mp+=wi*e1*e1;mq+=wi*pf.y[i]*e1
   sg=P[0]-lr;lb=P[0]-2*lr+mp;lc=Q[0]-mq;return([[cq[0],sg],[sg,lb]],[cr[0],lc])
- if o in('rise4','rise4a','rise4b'):
+ if o in(8,9,10):
   ik=pf.idx(ad+25);Pa,Qa=pf.seg(i0,ik);Pb,Qb=pf.seg(ik,n);ng=Pa[1]-tc*Pa[0];nh=Pa[2]-2*tc*Pa[1]+tc*tc*Pa[0];ls=Pb[1]-tc*Pb[0];ni=Pb[2]-2*tc*Pb[1]+tc*tc*Pb[0];nj=Qa[1]-tc*Qa[0];nk=Qb[1]-tc*Qb[0];K=25;fn=ng+K*Pb[0];fo=ls-K*Pb[0];gq=nh+K*K*Pb[0];gr=ni-2*K*ls+K*K*Pb[0];ev=K*(ls-K*Pb[0]);gs=nj+K*Qb[0];gt=nk-K*Qb[0]
-  if o=='rise4a':return([[cq[0],fn],[fn,gq]],[cr[0],gs]);
-  if o=='rise4b':return([[cq[0],fo],[fo,gr]],[cr[0],gt]);
+  if o==9:return([[cq[0],fn],[fn,gq]],[cr[0],gs]);
+  if o==10:return([[cq[0],fo],[fo,gr]],[cr[0],gt]);
   return([[cq[0],fn,fo],[fn,gq,ev],[fo,ev,gr]],[cr[0],gs,gt])
  raise ValueError(o)
 def mk(o,ad,an,wr,ti):
- if o=='const':return(1,);
- if o=='step':
+ if o==0:return(1,);
+ if o==1:
   if ti<ad:r=0;
   elif wr<=0 or ti>=ad+wr:r=1;
   else:r=(ti-ad)/wr;
   return(1,r)
- if o=='stepov':
+ if o==2:
   if ti<ad:return(1,0,0);
   r=1 if wr<=0 or ti>=ad+wr else(ti-ad)/wr;return(1,r,exp(-(ti-ad)/2))
- if o=='rise1':
+ if o==4:
   return(1,ti-ad if ti>ad else 0)
- if o=='kink1':
+ if o==11:
   u=ti-ad;return(1,u if u<0 else 0,u if u>0 else 0)
- if o=='kink2':
+ if o==12:
   u=ti-ad;return(1,u if u<0 else 0,u if u>0 else 0,u*u if u>0 else 0)
- if o=='rise2':
+ if o==5:
   u=ti-ad if ti>ad else 0;return(1,u,u*u)
- if o=='rise2a':
+ if o==6:
   u=ti-ad if ti>ad else 0;return(1,u*u)
- if o=='rise3':
+ if o==7:
   u=ti-ad if ti>ad else 0;return(1,1-exp(-u/15))
- if o=='rise4':
+ if o==8:
   u=ti-ad if ti>ad else 0;return(1,min(u,25),max(0,u-25))
- if o=='rise4a':
+ if o==9:
   u=ti-ad if ti>ad else 0;return(1,min(u,25))
- if o=='rise4b':
+ if o==10:
   u=ti-ad if ti>ad else 0;return(1,max(0,u-25))
  if ti<ad:up=0;
  elif wr>0 and ti<ad+wr:up=(ti-ad)/wr;
@@ -224,10 +224,10 @@ def mk(o,ad,an,wr,ti):
  return(1,up,1 if ti>=an else 0)
 def hf(t,y,o,l,ad,an,wr):
  b0=l[0]
- if o=='const':
+ if o==0:
   return[yi-b0 for yi in y]
  b1=l[1]
- if o=='step':
+ if o==1:
   if wr<=0:
    return[yi-b0-(b1 if ti>=ad else 0)for ti,yi in zip(t,y)]
   bc=[]
@@ -236,51 +236,51 @@ def hf(t,y,o,l,ad,an,wr):
    elif ti>=ad+wr:bc.append(yi-b0-b1);
    else:bc.append(yi-b0-b1*(ti-ad)/wr);
   return bc
- if o=='stepov':
+ if o==2:
   b2=l[2];bc=[]
   for ti,yi in zip(t,y):
    if ti<ad:bc.append(yi-b0);
    else:
     r=1 if wr<=0 or ti>=ad+wr else(ti-ad)/wr;bc.append(yi-b0-b1*r-b2*exp(-(ti-ad)/2))
   return bc
- if o=='rise1':
+ if o==4:
   return[yi-b0-b1*(ti-ad if ti>ad else 0)for ti,yi in zip(t,y)]
- if o=='kink1':
+ if o==11:
   b2=l[2];bc=[]
   for ti,yi in zip(t,y):
    u=ti-ad;bc.append(yi-b0-(b1*u if u<0 else b2*u))
   return bc
- if o=='kink2':
+ if o==12:
   b2,b3=(l[2],l[3]);bc=[]
   for ti,yi in zip(t,y):
    u=ti-ad;bc.append(yi-b0-(b1*u if u<0 else b2*u+b3*u*u))
   return bc
- if o=='rise2':
+ if o==5:
   b2=l[2];bc=[]
   for ti,yi in zip(t,y):
    u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*u-b2*u*u)
   return bc
- if o=='rise2a':
+ if o==6:
   bc=[]
   for ti,yi in zip(t,y):
    u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*u*u)
   return bc
- if o=='rise3':
+ if o==7:
   bc=[]
   for ti,yi in zip(t,y):
    u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*(1-exp(-u/15)))
   return bc
- if o=='rise4':
+ if o==8:
   b2=l[2];bc=[]
   for ti,yi in zip(t,y):
    u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*(u if u<25 else 25)-b2*(u-25 if u>25 else 0))
   return bc
- if o=='rise4a':
+ if o==9:
   bc=[]
   for ti,yi in zip(t,y):
    u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*(u if u<25 else 25))
   return bc
- if o=='rise4b':
+ if o==10:
   bc=[]
   for ti,yi in zip(t,y):
    u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*(u-25 if u>25 else 0))
@@ -336,41 +336,41 @@ def cd(t,y,w,o,ad,an,wr,aa,dk=4):
   else:tt+=wi*jt;
  s2=aa*aa;return(l,ht/s2,tt/s2)
 def du(o,l,U):
- if o in('rise1','rise2a','rise3','rise4a','rise4b'):return l[1]>=0;
- if o=='rise2':return l[1]>=0 and l[1]+2*l[2]*U>=0;
- if o=='rise4':return l[1]>=0 and l[2]>=0;
- if o=='kink1':return l[2]>=0;
- if o=='kink2':return l[2]>=0 and l[2]+2*l[3]*U>=0;
+ if o in(4,6,7,9,10):return l[1]>=0;
+ if o==5:return l[1]>=0 and l[1]+2*l[2]*U>=0;
+ if o==8:return l[1]>=0 and l[2]>=0;
+ if o==11:return l[2]>=0;
+ if o==12:return l[2]>=0 and l[2]+2*l[3]*U>=0;
  return True
 def ce(t,y,w,o,ad,an,wr,aa,dk=4):
  U=t[-1]-ad if t else 0;l,bj,dz=cd(t,y,w,o,ad,an,wr,aa,dk)
  if l is None:return(None,float('inf'),o,float('inf'));
  if du(o,l,U):return(l,bj,o,dz);
  ae=[]
- if o=='rise2':ae=['rise2a','rise1'];
- elif o=='rise4':ae=['rise4a','rise4b'];
- elif o=='kink2':ae=['kink1'];
+ if o==5:ae=[6,4];
+ elif o==8:ae=[9,10];
+ elif o==12:ae=[11];
  ao=None
  for ck in ae:
   b2,c2,mu=cd(t,y,w,ck,ad,an,wr,aa,dk)
   if b2 is not None and du(ck,b2,U):
    if ao is None or mu<ao[0]:ao=(mu,b2,c2,ck);
  if ao is not None:return(ao[1],ao[2],ao[3],ao[0]);
- b0,c0,nl=cd(t,y,w,'const',ad,an,wr,aa,dk);return(b0,c0,'const',nl)
+ b0,c0,nl=cd(t,y,w,0,ad,an,wr,aa,dk);return(b0,c0,0,nl)
 def bg(o,l,U):
- if o=='rise1':return l[1]*U;
- if o=='rise2':return l[1]*U+l[2]*U*U;
- if o=='rise2a':return l[1]*U*U;
- if o=='rise3':return l[1]*(1-exp(-U/15));
- if o=='rise4':return l[1]*min(U,25)+l[2]*max(0,U-25);
- if o=='rise4a':return l[1]*min(U,25);
- if o=='rise4b':return l[1]*max(0,U-25);
- if o=='kink1':return l[2]*U;
- if o=='kink2':return l[2]*U+l[3]*U*U;
+ if o==4:return l[1]*U;
+ if o==5:return l[1]*U+l[2]*U*U;
+ if o==6:return l[1]*U*U;
+ if o==7:return l[1]*(1-exp(-U/15));
+ if o==8:return l[1]*min(U,25)+l[2]*max(0,U-25);
+ if o==9:return l[1]*min(U,25);
+ if o==10:return l[1]*max(0,U-25);
+ if o==11:return l[2]*U;
+ if o==12:return l[2]*U+l[3]*U*U;
  return 0
 def ge(o,l,U):
- if o=='const':return False;
- return bg(o,l,U)>0 if o.startswith('rise')or o.startswith('kink')else l[1]>0
+ if o==0:return False;
+ return bg(o,l,U)>0 if o in(4,5,6,7,8,9,10)or o in(11,12)else l[1]>0
 def dg(t,y,w,o,aq,aa,wr=0):
  pf=ee(t,y,w);aj=[]
  for ad in aq:
@@ -391,7 +391,7 @@ def dg(t,y,w,o,aq,aa,wr=0):
  for ad in hl:
   l,bj,ek,dz=ce(t,y,w,o,ad,None,wr,aa,dk=2)
   if l is None:continue;
-  if ek=='rise4b':ek,ad=('rise1',ad+25);
+  if ek==10:ek,ad=(4,ad+25);
   up=ge(ek,l,t[-1]-ad);mr=(0 if up else 1,dz)
   if ao is None or mr<ao[0]:ao=(mr,bj,ad,l,ek);
  if ao is None:return;
@@ -438,10 +438,10 @@ def cf(t,y,w,ap,ae,an,aa,dw=False):
  for tc in ae:
   ao=None
   for kd,w2 in ap:
-   kh=max(an,tc+.5)if kd=='spike' and an is not None else an;A,b=av(pf,kd,tc,kh,w2);l=bd(A,b)
+   kh=max(an,tc+.5)if kd==3 and an is not None else an;A,b=av(pf,kd,tc,kh,w2);l=bd(A,b)
    if l is None:continue;
    c=bf(t,y,w,kd,l,tc,kh,w2,aa)
-   if kd.startswith('kink'):ha=l[1]*max(0,tc-t[0]);c+=min(25,2.5*(ha/(3*aa))**2);
+   if kd in(11,12):ha=l[1]*max(0,tc-t[0]);c+=min(25,2.5*(ha/(3*aa))**2);
    if dw and((kd,w2)not in ar or c<ar[kd,w2]):ar[kd,w2]=c;
    if ao is None or c<ao[0]:ao=(c,tc);
   if ao is not None:aj.append(ao);
@@ -460,33 +460,33 @@ def et(t,y,w,ap,ae,an,aa,dk=2,hx=None):
  for tc in ae:
   t2=an;ao=None
   for kd,w2 in ap:
-   if kd=='spike' and t2 is not None:kh=max(t2,tc+.5);
+   if kd==3 and t2 is not None:kh=max(t2,tc+.5);
    else:kh=t2;
    l,ii,ek,hq=ce(t,y,w,kd,tc,kh,w2,aa,dk)
    if l is None:continue;
    sc=hq
-   if ek.startswith('kink'):ha=l[1]*max(0,tc-t[0]);sc+=min(25,2.5*(ha/(3*aa))**2);
-   jd=tc+25 if ek=='rise4b' else tc
+   if ek in(11,12):ha=l[1]*max(0,tc-t[0]);sc+=min(25,2.5*(ha/(3*aa))**2);
+   jd=tc+25 if ek==10 else tc
    if ao is None or sc<ao[0]:ao=(sc,jd);
   if ao is not None:aj.append(ao);
  return aj
 def ef(tf,yf,o,fy,an,wr,aa,at,ay,aw,aq=None):
- if o.startswith('rise')or o.startswith('kink'):
-  ap=[(kd,0)for kd in('rise1','rise2','rise3','rise4','kink1','kink2')]
- elif o in('step','stepov'):
-  ap=[(kd,w)for kd in('step','stepov')for w in(0,1.5,4)]
+ if o in(4,5,6,7,8,9,10)or o in(11,12):
+  ap=[(kd,0)for kd in(4,5,7,8,11,12)]
+ elif o in(1,2):
+  ap=[(kd,w)for kd in(1,2)for w in(0,1.5,4)]
  else:
-  ap=[('spike',w)for w in(0,1.5,3)]
+  ap=[(3,w)for w in(0,1.5,3)]
  go=fy;ei=aa;ae=list(aq)if aq else[x for x in at if fy-40<=x<=fy+20]
- if o=='spike' and an is not None:
+ if o==3 and an is not None:
   ae=[x for x in ae if x<an-.5]
  if ae:
   gv=et(at,ay,aw,ap,ae,an,ei,dk=2,hx=fy);go=bp(gv,fy)
   if len(ap)>3:
    on,ar=cf(at,ay,aw,ap,ae,an,ei,dw=True);nw=sorted(ar,key=lambda k:ar[k])[:3];ap=[c for c in ap if c in nw]or ap
- lo,hi=(go-45,go+25);wt,wy=(list(tf),list(yf))
- if len(wt)>600:
-  lu=len(wt)/600;kf=[int(i*lu)for i in range(600)];wt=[wt[i]for i in kf];wy=[wy[i]for i in kf]
+ lo,hi=(go-45,go+25);wt,wy=(list(tf),list(yf));pb=400 if len(wt)>8000 else 600
+ if len(wt)>pb:
+  lu=len(wt)/pb;kf=[int(i*lu)for i in range(pb)];wt=[wt[i]for i in kf];wy=[wy[i]for i in kf]
  ww=[1]*len(wt);ae=[]
  for i,ti in enumerate(wt):
   if lo<=ti<=hi:
@@ -518,10 +518,12 @@ def iu(ta,tn,yn,aa):
   if le is None:continue;
   ho=sum((1 for x in ta if x>=ah));hp=ta[-1]-.5*(le+ah)<7 or(ho<=6 and ta[-1]-ah<14)
   if not hp:continue;
-  dm=af(ew);gw=False;cs=tn[:-k];ea=yn[:-k]
+  dm=af(ew);gw=False;cs=tn[:-k];ea=yn[:-k];oz=-1e+18
   for i in range(len(cs)):
-   if ea[i]<dm-.1:continue;
-   j=br(cs,cs[i]+10);ff=ea[i:j]
+   if ea[i]<dm-.1 or cs[i]<oz+2:continue;
+   oz=cs[i];j=br(cs,cs[i]+10);ff=ea[i:j]
+   if len(ff)>60:
+    pc=len(ff)/60;ff=[ff[int(q*pc)]for q in range(60)]
    if len(ff)>=3 and af(ff)>=dm-.1:gw=True;break;
   if gw:continue;
   bz=ah-le
@@ -530,7 +532,7 @@ def iu(ta,tn,yn,aa):
  return
 def solve(t,v):
  dc,al,cj,tf,yf,ga,ta,ya,gl,gx=cy(t,v)
- if cj is None or gx<=0 or len(ta)>2500:return(dc,al);
+ if cj is None or gx<=0 or len(ta)>600:return(dc,al);
  o,tc,t2,wr,l=cj;jx=[];fl=0
  for j in range(len(tf)):
   nm=yf[j]-(gx if ga[j]else 0);gy=nm-bi(o,l,tc,t2,wr,tf[j])<-.5*gx;jx.append(gy)
@@ -544,25 +546,25 @@ def solve(t,v):
  ja,jb,no,np,nq,ok,nr,ns,nt,ol=cy(t,v,fm,gx);return(ja,jb)
 def cy(t,v,dx=None,hn=0):
  n=len(t);y=[log(max(vi,1e-12))for vi in v];am=er(t,y);ta=[t[i]for i in range(n)if am[i]];ya=[y[i]for i in range(n)if am[i]]
- if len(ta)<15:return('insufficient_data',None,None,[],[],[],ta,ya,[],0);
- if ta[-1]-ta[0]<14:return('insufficient_data',None,None,[],[],[],ta,ya,[],0);
+ if len(ta)<15:return(4,None,None,[],[],[],ta,ya,[],0);
+ if ta[-1]-ta[0]<14:return(4,None,None,[],[],[],ta,ya,[],0);
  if dx is None:el,ex=ed(ta,ya);
  else:el,ex=(dx,hn);
  gl=dr(ta,el);tf=[ta[i]for i in range(len(ta))if not gl[i]];yf=[el[i]for i in range(len(ta))if not gl[i]]
- if len(tf)<10:return('insufficient_data',None,None,tf,yf,[],ta,ya,gl,ex);
- at,ay,aw=de(tf,yf);ay,yf=ds(at,ay,tf,yf);fz=[yf[i+1]-yf[i]for i in range(len(yf)-1)];db=[yf[i+1]-yf[i]for i in range(len(yf)-1)if tf[i+1]-tf[i]<=3];hy=db if len(db)>=8 else fz;md=af(hy);aa=max(.02,1.15*1.4826*af([abs(d-md)for d in hy])/sqrt(2));nu,cu,om=cd(at,ay,aw,'const',at[0],None,0,aa);cl=iu(ta,tf,yf,aa);cm=[x for x in at if fb(ta,x)];ej=72 if len(at)>250 else 100
+ if len(tf)<10:return(4,None,None,tf,yf,[],ta,ya,gl,ex);
+ at,ay,aw=de(tf,yf);ay,yf=ds(at,ay,tf,yf);fz=[yf[i+1]-yf[i]for i in range(len(yf)-1)];db=[yf[i+1]-yf[i]for i in range(len(yf)-1)if tf[i+1]-tf[i]<=3];hy=db if len(db)>=8 else fz;md=af(hy);aa=max(.02,1.15*1.4826*af([abs(d-md)for d in hy])/sqrt(2));nu,cu,om=cd(at,ay,aw,0,at[0],None,0,aa);cl=iu(ta,tf,yf,aa);cm=[x for x in at if fb(ta,x)];ej=72 if len(at)>250 else 100
  if len(cm)>ej:
   st=len(cm)/ej;aq=[cm[int(i*st)]for i in range(ej)]
  else:aq=cm;
- dc,al=('no_change',None);au=None
+ dc,al=(3,None);au=None
  if aq:
   ac=None;co=[]
-  for ic,nx in(('step',(0,1.5,4)),('stepov',(0,2.5))):
+  for ic,nx in((1,(0,1.5,4)),(2,(0,2.5))):
    for wr in nx:
     r=dg(at,ay,aw,ic,aq,aa,wr=wr)
     if r and(ac is None or r[0]<ac[0]):ac=(r[0],r[1],r[2],wr,ic);co=r[4];
   z=None
-  for o in('rise1','rise2','rise3','rise4'):
+  for o in(4,5,7,8):
    r=dg(at,ay,aw,o,aq,aa)
    if r and(z is None or r[0]<z[0]):z=(r[0],r[1],r[2],r[3]);
   jc=None
@@ -609,9 +611,9 @@ def cy(t,v,dx=None,hn=0):
    for tc in ey:
     for t2 in dn:
      if t2<=tc+.5:continue;
-     A,b=av(ki,'spike',tc,t2,0);l=bd(A,b)
+     A,b=av(ki,3,tc,t2,0);l=bd(A,b)
      if l is None or l[1]<=.05:continue;
-     jg.append((bf(at,ay,aw,'spike',l,tc,t2,0,aa),tc,t2))
+     jg.append((bf(at,ay,aw,3,l,tc,t2,0,aa),tc,t2))
    jg.sort();ai=[]
    for _c,tc,t2 in jg:
     if all((abs(tc-p[0])>3 or abs(t2-p[1])>3 for p in ai)):ai.append((tc,t2));
@@ -622,7 +624,7 @@ def cy(t,v,dx=None,hn=0):
    fh=[];ig=[]
    for tc,t2 in ai:
     for wr in(0,2):
-     l,bj,nc,dz=ce(at,ay,aw,'spike',tc,t2,wr,aa,dk=3)
+     l,bj,nc,dz=ce(at,ay,aw,3,tc,t2,wr,aa,dk=3)
      if l is None:continue;
      ig.append((dz,bj,tc,l,t2,wr))
      if l[1]>.08 and l[2]<.65*l[1]:fh.append((dz,bj,tc,l,t2,wr));
@@ -637,8 +639,8 @@ def cy(t,v,dx=None,hn=0):
      st=len(ax)/28;ax=[ax[int(i*st)]for i in range(28)]
     ji=[];nz=ee(at,ay,aw)
     for jp in ax:
-     A,b=av(nz,'spike',tc,jp,0);ft=bd(A,b)
-     if ft is not None:ji.append((bf(at,ay,aw,'spike',ft,tc,jp,0,aa),jp));
+     A,b=av(nz,3,tc,jp,0);ft=bd(A,b)
+     if ft is not None:ji.append((bf(at,ay,aw,3,ft,tc,jp,0,aa),jp));
     if ji:
      ob=min(ji)[1];hd=[x for x in ax if abs(x-ob)<=12]or ax
      if len(hd)>8:
@@ -646,15 +648,15 @@ def cy(t,v,dx=None,hn=0):
      ax=hd
     en=[]
     for jp in ax:
-     ft,ii,nc,mj=ce(at,ay,aw,'spike',tc,jp,wr,aa,dk=2)
+     ft,ii,nc,mj=ce(at,ay,aw,3,tc,jp,wr,aa,dk=2)
      if ft is not None:en.append((mj,jp));
     if en:t2=bp(en,t2);
-    l,bj,nc,oc=ce(at,ay,aw,'spike',tc,t2,wr,aa,dk=3)
+    l,bj,nc,oc=ce(at,ay,aw,3,tc,t2,wr,aa,dk=3)
     if l is None:continue;
     ag,mg,mi=ab(at,ay,aw,max(at[0],tc-45),tc);cv,op,od=ab(at,ay,aw,tc,t2);kq=t2+.6*(at[-1]-t2);df,oe,of=ak(at,ay,aw,kq,at[-1]+1)
     if ag is None or cv is None or df is None:continue;
     bb=cv-ag;se=1.25*aa*sqrt(1/max(mi,1)+1/max(od,1));im=[ay[i]for i in range(len(at))if tc<=at[i]<t2];jk=bo(im,.75)if im else cv;fr=jk-ag;eb=(df-ag)/fr if fr>0 else 1;az=[tf[i]for i in range(len(tf))if tc<=tf[i]<t2 and yf[i]>ag+.35*bb];hr=sum((1 for i in range(len(tf))if tf[i]>=t2));fe=bh(at,ay,aw,tc,t2,ag+.4*bb);hb=[ay[i]for i in range(len(at))if max(at[0],tc-35)<=at[i]<tc];hs=bo(hb,.75)if len(hb)>=5 else ag;io=(t2-tc)/3;fu,oq,mw=ak(at,ay,aw,tc,tc+io);fj,ot,oa=ak(at,ay,aw,t2-io,t2);ir,ou,og=ak(at,ay,aw,tc+2,tc+7);eo=[(tf[i],yf[i])for i in range(len(tf))if tc<=tf[i]<t2];jl=max(eo,key=lambda p:p[1])[0]if eo else tc;jm=max((p[1]for p in eo),default=ag);gb=fu is not None and fj is not None and(ir is not None)and(fu-fj>=.5*bb)and(jm>=ag+.7*bb)and(jl<=tc+.3*(t2-tc))and(fj<ag+.5*bb)and(ir<ag+.4*bb);hu=len(az)>=3 and az[-1]-az[0]>=1 or(len(az)>=2 and az[-1]-az[0]>=1.5)or(len(az)>=2 and fe>=.9 and(bb>=.3));fi=bb;kr=bh(at,ay,aw,max(at[0],tc-90),tc,ag+.5*bb)
-    if cu-bj>=13 and fi>=max(.16,3*se)and(kr<=.4)and(l[1]>.1)and(eb<=.5 or(eb<=.58 and cv-df>=.3*bb))and(cv-df>=.35*bb)and(cv>=hs+max(.03,.12*bb))and(1<=t2-tc<=120)and hu and(hr>=2)and(fe>=.5)and(not gb)and(ac is None or bj<=ac[0]+10):au=('spike_recovery','spike',tc,t2,wr,l,bj);break;
+    if cu-bj>=13 and fi>=max(.16,3*se)and(kr<=.4)and(l[1]>.1)and(eb<=.5 or(eb<=.58 and cv-df>=.3*bb))and(cv-df>=.35*bb)and(cv>=hs+max(.03,.12*bb))and(1<=t2-tc<=120)and hu and(hr>=2)and(fe>=.5)and(not gb)and(ac is None or bj<=ac[0]+10):au=(2,3,tc,t2,wr,l,bj);break;
   def dy(bb,ad):
    oo,ks,mw=ab(at,ay,aw,at[0]-1,ad);no,ip,oa=ab(at,ay,aw,ad,at[-1]+1)
    if ks<=0 or ip<=0:return False;
@@ -676,9 +678,9 @@ def cy(t,v,dx=None,hn=0):
     fx,kv=jh(ac[1]+ac[3],0)if bu else(0,1);gc=ac[2][1]if bu else 0;fs=bg(z[3],z[2],at[-1]-z[1])if bk else 0;ca=0
     if bk:
      def mc(o,l,ad):oh=at[-1]-ad;return bi(o,l,ad,None,0,at[-1])-bi(o,l,ad,None,0,ad+.6*oh);
-     ca=mc(z[3],z[2],z[1]);b2,c2,oi,lf=ce(at,ay,aw,'rise2',z[1],None,0,aa,dk=3)
+     ca=mc(z[3],z[2],z[1]);b2,c2,oi,lf=ce(at,ay,aw,5,z[1],None,0,aa,dk=3)
      if b2 is not None and c2<=z[0]+6:ca=max(ca,mc(oi,b2,z[1]));
-     b1,c1,oj,oy=ce(at,ay,aw,'rise1',z[1],None,0,aa,dk=3)
+     b1,c1,oj,oy=ce(at,ay,aw,4,z[1],None,0,aa,dk=3)
      if b1 is not None and c1<=z[0]+8:ca=max(ca,mc(oj,b1,z[1]));
     kt=fx>=max(.07,2.2*kv,.15*gc);ku=ca>=.05*fs;be=False
     if bk and bu:
@@ -686,12 +688,12 @@ def cy(t,v,dx=None,hn=0):
      elif ac[0]<=z[0]-6:be=False;
      elif ca>=.16*fs and fx>=max(.05,1.5*kv):be=True;
     elif bk:be=True;
-    if be:au=('sustained_rise',z[3],z[1],None,0,z[2],z[0]);
-    elif bu:au=('step_stable',ac[4],ac[1],None,ac[3],ac[2],ac[0]);
-    elif bk:au=('sustained_rise',z[3],z[1],None,0,z[2],z[0]);
+    if be:au=(0,z[3],z[1],None,0,z[2],z[0]);
+    elif bu:au=(1,ac[4],ac[1],None,ac[3],ac[2],ac[0]);
+    elif bk:au=(0,z[3],z[1],None,0,z[2],z[0]);
   if au is not None:
    me,o,tc,t2,wr,l,bj=au
-   if me=='step_stable':
+   if me==1:
     hc=[x for x in ta if x<tc];bz=tc-hc[-1]if hc else 0
     if bz>=3:
      ff=[(tf[i],yf[i])for i in range(len(tf))if tc<=tf[i]<=tc+5]
@@ -707,17 +709,17 @@ def cy(t,v,dx=None,hn=0):
   if km is not None:
    cj=(kn,al if al is not None else lw,lf,lx,km)
   else:cj=(ih,lw,lf,lx,kl);
- else:cj=('const',at[0],None,0,nu);
+ else:cj=(0,at[0],None,0,nu);
  ga=[el[i]!=ya[i]for i in range(len(ta))if not gl[i]]
  if cl is not None:
   bq=False
   if au is not None and al is not None and(al<cl-5):
    me,o,tc,t2,wr,l,bj=au;mz,ly,mf,lz=ce(at,ay,aw,o,al,t2,wr,aa,dk=3)
    if mz is not None:l,o,tc=(mz,mf,al);
-   lg=l[1]if o in('step','spike','stepov')else bg(o,l,at[-1]-tc);ij=al+.5*(cl-al);ec,_w,_n=ab(at,ay,aw,al,ij);do,_w,_n=ab(at,ay,aw,ij,cl);ko=bi(o,l,tc,t2,wr,cl)-l[0]
+   lg=l[1]if o in(1,3,2)else bg(o,l,at[-1]-tc);ij=al+.5*(cl-al);ec,_w,_n=ab(at,ay,aw,al,ij);do,_w,_n=ab(at,ay,aw,ij,cl);ko=bi(o,l,tc,t2,wr,cl)-l[0]
    if ec is not None and do is not None and(lg>0)and(ec>=l[0]+.12*lg)and(do>=l[0]+.28*lg)and(ko>=.18*lg):bq=True;
-  if not bq:return('insufficient_data',None,cj,tf,yf,ga,ta,ya,gl,ex);
- if dc=='no_change':return('no_change',None,cj,tf,yf,ga,ta,ya,gl,ex);
+  if not bq:return(4,None,cj,tf,yf,ga,ta,ya,gl,ex);
+ if dc==3:return(3,None,cj,tf,yf,ga,ta,ya,gl,ex);
  return(dc,al,cj,tf,yf,ga,ta,ya,gl,ex)
 def main():
  hz=os.environ.get('MAKEFUN_INPUT_DIR','/input');gp=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
@@ -727,6 +729,6 @@ def main():
  for iz in jy:
   if not iz.endswith('.in'):continue;
   with open(os.path.join(hz,iz),'r',encoding='utf-8')as f:kp=json.load(f);
-  t=[float(x)for x in kp['timestamps']];v=[float(x)for x in kp['values']];dc,al=solve(t,v);bc={'label':dc,'onset_time':round(al,4)if al is not None else None}
+  t=[float(x)for x in kp['timestamps']];v=[float(x)for x in kp['values']];dc,al=solve(t,v);bc={'label':('sustained_rise','step_stable','spike_recovery','no_change','insufficient_data')[dc],'onset_time':round(al,4)if al is not None else None}
   with open(os.path.join(gp,iz[:-3]+'.out'),'w',encoding='utf-8')as f:f.write(json.dumps(bc)+'\n');
 if __name__=='__main__':main();
