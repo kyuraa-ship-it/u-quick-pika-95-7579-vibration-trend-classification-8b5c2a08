@@ -1,734 +1,533 @@
-from bisect import bisect_left as bl,bisect_right as br;from math import exp,log,sqrt;import json;import os;dt=1;bv=3;dh=.65
-def af(xs):
- s=sorted(xs);n=len(s)
- if n==0:return 0;
- m=n//2;return s[m]if n%2 else .5*(s[m-1]+s[m])
-def bo(xs,q):
- s=sorted(xs);n=len(s)
+B=range;C=len;D=max;E=sorted;F=min;G=list;H=zip;I=sum;J=abs;K=set;L=None;from bisect import bisect_left as bl,bisect_right as br,insort;from math import exp,log,sqrt;from operator import mul;import json;import os
+def bo(c,q):
+ s=E(c);n=C(s)
  if n==1:return s[0];
- lj=q*(n-1);lo=int(lj)
- if lo+1>=n:return s[-1];
- return s[lo]*(1-(lj-lo))+s[lo+1]*(lj-lo)
-def he(ys,ws):
- hw=sorted(zip(ys,ws));fc=sum(ws)
- if fc<=0:return af(ys);
- ml=0
- for y,w in hw:
-  ml+=w
-  if ml>=.5*fc:return y;
- return hw[-1][0]
-def gd(xs,ys):
- n=len(xs)
+ b=q*(n-1);a=int(b);return s[-1]if a+1>=n else s[a]*(1-(b-a))+s[a+1]*(b-a)
+def g(c,d):
+ e=E(H(c,d));a=I(d)
+ if a<=0:return bo(c,.5);
+ b=0
+ for y,w in e:
+  b+=w
+  if b>=.5*a:return y;
+ return e[-1][0]
+def v(d,k):
+ n=C(d)
  if n<4:return 0;
- def hv(v):
-  dj=sorted(range(n),key=lambda i:v[i]);r=[0]*n;i=0
-  while i<n:
-   j=i
-   while j+1<n and v[dj[j+1]]==v[dj[i]]:j+=1;
-   nv=.5*(i+j)+1
-   for k in range(i,j+1):r[dj[k]]=nv;
-   i=j+1
-  return r
- rx,ry=(hv(xs),hv(ys));mx=sum(rx)/n;my=sum(ry)/n;kx=sum(((a-mx)*(b-my)for a,b in zip(rx,ry)));jn=sqrt(sum(((a-mx)**2 for a in rx))*sum(((b-my)**2 for b in ry)));return kx/jn if jn>0 else 0
-def dq(t,y,cz,di,ky):
- n=len(t)
- if len(cz)<=2:return True;
- iv=set(cz);bt=[t[i]for i in cz];by=[y[i]for i in cz];at=[t[i]for i in di];lk=sorted(by);eg=max((lk[i+1]-lk[i]for i in range(len(lk)-1)),default=0);sp=gd(bt,by);da=min(bt)<max(at)and max(bt)>min(at)and any((min(at)<x<max(at)for x in bt))and any((min(bt)<x<max(bt)for x in at))
- if sp>=.8 and eg<.55 and(not da):return False;
- if max(by)-min(by)<.4 and len(cz)>=6 and(max(bt)-min(bt)>=10)and(max(at)-min(at)>=14)and(len(di)>=7)and(ky<1.9)and(not da):return False;
- gg=[];jo=0
- for i in range(n):
-  if i in iv:jo+=1;
-  elif jo:gg.append(jo);jo=0;
- if jo:gg.append(jo);
- hh=af(gg)if gg else 0;return len(gg)<=8 or ky>=2.2 or hh>=2.5
+ def i(v):
+  return[I((x<a for x in v))+(I((x==a for x in v))+1)/2 for a in v]
+ e,g=(i(d),i(k));c=(n+1)/2;j=I(((a-c)*(b-c)for a,b in H(e,g)));h=sqrt(I(((a-c)**2 for a in e))*I(((b-c)**2 for b in g)));return j/h if h>0 else 0
+def h(t,y,c,o,p):
+ n=C(t)
+ if C(c)<=2:return True;
+ r=K(c);d=[t[i]for i in c];e=[y[i]for i in c];g=[t[i]for i in o];l=E(e);s=D((l[i+1]-l[i]for i in B(C(l)-1)),default=0);u=v(d,e);h,f,k,j=(F(d),D(d),F(g),D(g));m=h<j and f>k and any((k<x<j for x in d))and any((h<x<f for x in g))
+ if u>=.8 and s<.55 and(not m):return False;
+ if D(e)-F(e)<.4 and C(c)>=6 and(f-h>=10)and(j-k>=14)and(C(o)>=7)and(p<1.9)and(not m):return False;
+ b=[];a=0
+ for i in B(n):
+  if i in r:a+=1;
+  elif a:b+=[a];a=0;
+ if a:b+=[a];
+ q=bo(b,.5)if b else 0;return C(b)<=8 or p>=2.2 or q>=2.5
 def er(t,y):
- n=len(t)
+ n=C(t)
  if n<4:return[True]*n;
- dj=sorted(range(n),key=lambda i:y[i]);sy=[y[i]for i in dj];ae=[]
- for s in range(n-1):
-  g=sy[s+1]-sy[s]
-  if g>=.7 and n-(s+1)>=5:ae.append((g,s));
- ae.sort(reverse=True)
- for ky,s in ae[:3]:
-  cz=dj[:s+1];di=dj[s+1:]
-  if dq(t,y,cz,di,ky):
-   iv=set(cz);return[i not in iv for i in range(n)]
+ b=E(B(n),key=lambda i:y[i]);a=[y[i]for i in b];c=[(a[s+1]-a[s],s)for s in B(n-1)if a[s+1]-a[s]>=.7 and n-s-1>=5];c.sort(reverse=True)
+ for g,s in c[:3]:
+  d=b[:s+1];f=b[s+1:]
+  if h(t,y,d,f,g):
+   e=K(d);return[i not in e for i in B(n)]
  return[True]*n
 def dr(t,y):
- n=len(t);g=[False]*n
- def hg(lp):
-  s=sorted(lp);ln=len(s);h=ln//2;return s[h]if ln%2 else .5*(s[h-1]+s[h])
- for i in range(n):
-  lo=i-3 if i>=3 else 0;hi=i+4 if i+4<=n else n
-  if lo==i or hi==i+1:continue;
-  jz=y[lo:i];ia=y[i+1:hi]
-  if abs(hg(jz)-hg(ia))>.3:continue;
-  nb=jz+ia;m=hg(nb);mn=abs(y[i]-m)
-  if mn<=.55:continue;
-  ne=hg([abs(x-m)for x in nb])
-  if mn>6*(ne+.04):g[i]=True;
+ n=C(t);g=[False]*n
+ for i in B(n):
+  j=i-3 if i>=3 else 0;h=i+4 if i+4<=n else n
+  if j==i or h==i+1:continue;
+  c=E(y[j:i]);e=E(y[i+1:h]);f=C(c);o=c[f//2]if f%2 else .5*(c[f//2-1]+c[f//2]);d=C(e);p=e[d//2]if d%2 else .5*(e[d//2-1]+e[d//2])
+  if J(o-p)>.3:continue;
+  b=E(y[j:i]+y[i+1:h]);a=C(b);m=b[a//2]if a%2 else .5*(b[a//2-1]+b[a//2]);l=J(y[i]-m)
+  if l<=.55:continue;
+  k=E((J(x-m)for x in b));q=k[a//2]if a%2 else .5*(k[a//2-1]+k[a//2])
+  if l>6*(q+.04):g[i]=True;
  return g
 def de(t,y):
- n=len(t)
- if n<=400:return(list(t),list(y),[1]*n);
- hj=t[-1]-t[0];nb=200 if n>3000 else 400;bw=hj/nb if hj>0 else 1;fd={}
- for ti,yi in zip(t,y):
-  k=int((ti-t[0])/bw)if bw>0 else 0;fd.setdefault(k,[]).append((ti,yi))
- bt,by,ka=([],[],[])
- for k in sorted(fd):
-  la=fd[k];bt.append(sum((p[0]for p in la))/len(la));by.append(bo([p[1]for p in la],.75));ka.append(float(len(la)))
- return(bt,by,ka)
+ n=C(t)
+ if n<=400:return(G(t),G(y),[1]*n);
+ d=t[-1]-t[0];e=200 if n>3000 else 400;g=d/e if d>0 else 1;a={}
+ for c,f in H(t,y):a.setdefault(int((c-t[0])/g),[]).append((c,f));
+ b=E(a);return([I((p[0]for p in a[k]))/C(a[k])for k in b],[bo([p[1]for p in a[k]],.75)for k in b],[float(C(a[k]))for k in b])
 def ed(t,y):
- m=len(t)
- if m<12:return(list(y),0);
- def gf(yy):
-  bc=[]
-  for i in range(m):lo=max(0,i-12);hi=min(m,i+3);bc.append(yy[i]-bo(yy[lo:hi],.8));
-  return bc
- bm=gf(y);mm=[r for r in bm if r<-.25]
- if len(mm)<max(3,.1*m):return(list(y),0);
- d=-af(mm)
- for _ in range(2):
-  kb=[r for r in bm if r<-.6*d]
-  if len(kb)>=3:d=-af(kb);
- for _ in range(2):
-  kc=[r for r in bm if r<-.5*d];ke=[r for r in bm if r>=-.5*d]
-  if len(kc)>=3 and len(ke)>=3:
-   ib=af(ke)-af(kc)
-   if ib>=.3:d=ib;
- if d<.3:return(list(y),0);
- ll=[bm[i]<-.5*d for i in range(m)];gh=0;jq=False;fk=[]
- for i in range(m):
-  if ll[i]:
-   fk.append(t[i])
-   if not jq:gh+=1;
-  jq=ll[i]
- hj=t[-1]-t[0];gi=fk[-1]-fk[0]if len(fk)>=2 else 0
- if gh<3 and gi<.4*hj:return(list(y),0);
- nd=[y[i]+(d if ll[i]else 0)for i in range(m)];return(nd,d)
-def es(t,bm,bx,eu):
- fd=[[]for _ in range(eu)]
- for ti,ri in zip(t,bm):ph=ti/bx%1;fd[min(eu-1,int(ph*eu))].append(ri);
- if any((len(b)<3 for b in fd)):return;
- cg=[af(b)for b in fd];c=af(cg);cg=[m-c for m in cg]
- if(max(cg)-min(cg))/2<.035:return;
- return cg
-def cb(cg,bx,ti):nb=len(cg);x=ti/bx%1*nb;i=int(x);jr=x-i;return cg[i]*(1-jr)+cg[(i+1)%nb]*jr;
-def ds(at,ay,tf,yf):
- m=len(at)
- if m<40 or at[-1]-at[0]<21:return(ay,yf);
- bm=[]
- for i in range(m):lo=max(0,i-12);hi=min(m,i+13);bm.append(ay[i]-af(ay[lo:hi]));
- js=list(ay);lm=list(yf)
- for bx,eu in((7,7),(1,8)):
-  cg=es(at,bm,bx,eu)
-  if cg is None:continue;
-  js=[js[i]-cb(cg,bx,at[i])for i in range(m)];lm=[lm[i]-cb(cg,bx,tf[i])for i in range(len(tf))];bm=[]
-  for i in range(m):lo=max(0,i-12);hi=min(m,i+13);bm.append(js[i]-af(js[lo:hi]));
- return(js,lm)
-class ee:
- def __init__(bn,t,y,w):
-  bn.t=t;bn.y=y;bn.w=w;n=len(t);bn.tref=.5*(t[0]+t[-1])if n else 0;bn.P=[[0]*(n+1)for _ in range(5)];bn.Q=[[0]*(n+1)for _ in range(3)]
-  for i in range(n):
-   ti,yi,wi=(t[i],y[i],w[i]);c=ti-bn.tref;cp=1
-   for k in range(5):
-    bn.P[k][i+1]=bn.P[k][i]+wi*cp
-    if k<3:bn.Q[k][i+1]=bn.Q[k][i]+wi*cp*yi;
-    cp*=c
- def seg(bn,a,b):
-  P=[bn.P[k][b]-bn.P[k][a]for k in range(5)];Q=[bn.Q[k][b]-bn.Q[k][a]for k in range(3)];return(P,Q)
- def idx(bn,ad):return bl(bn.t,ad);
+ m=C(t)
+ if m<12:return(G(y),0);
+ def w(c):
+  e=[];a=[];d=b=0
+  for i in B(m):
+   while b<F(m,i+3):insort(a,c[b]);b+=1;
+   while d<D(0,i-12):del a[bl(a,c[d])];d+=1;
+   e+=[c[i]-bo(a,.8)]
+  return e
+ b=w(y);o=[r for r in b if r<-.25]
+ if C(o)<D(3,.1*m):return(G(y),0);
+ d=-bo(o,.5)
+ for _ in B(2):
+  n=[r for r in b if r<-.6*d]
+  if C(n)>=3:d=-bo(n,.5);
+ for _ in B(2):
+  k=[r for r in b if r<-.5*d];l=[r for r in b if r>=-.5*d]
+  if C(k)>=3 and C(l)>=3:
+   j=bo(l,.5)-bo(k,.5)
+   if j>=.3:d=j;
+ if d<.3:return(G(y),0);
+ c=[r<-.5*d for r in b];u=I((1 for i in B(m)if c[i]and(i==0 or not c[i-1])));e=[t[i]for i in B(m)if c[i]];v=t[-1]-t[0];s=e[-1]-e[0]if C(e)>=2 else 0
+ if u<3 and s<.4*v:return(G(y),0);
+ q=[y[i]+(d if c[i]else 0)for i in B(m)];return(q,d)
+def es(t,f,g,d):
+ e=[[]for _ in B(d)]
+ for i,h in H(t,f):e[F(d-1,int(i/g%1*d))]+=[h];
+ if any((C(b)<3 for b in e)):return;
+ a=[bo(b,.5)for b in e];c=bo(a,.5);a=[m-c for m in a];return a if(D(a)-F(a))/2>=.035 else L
+def n(a,d,e):c=C(a);x=e/d%1*c;i=int(x);b=x-i;return a[i]*(1-b)+a[(i+1)%c]*b;
+def ds(a,h,l,g):
+ m=C(a)
+ if m<40 or a[-1]-a[0]<21:return(h,g);
+ b=G(h);d=G(g)
+ for c,k in((7,7),(1,8)):
+  j=[b[i]-bo(b[D(0,i-12):i+13],.5)for i in B(m)];e=es(a,j,c,k)
+  if e is L:continue;
+  b=[v-n(e,c,f)for v,f in H(b,a)];d=[v-n(e,c,f)for v,f in H(d,l)]
+ return(b,d)
+def ee(t,y,w):
+ n=C(t);a=.5*(t[0]+t[-1])if n else 0;P=[[0]*(n+1)for _ in B(5)];Q=[[0]*(n+1)for _ in B(3)];R=[0]*(n+1)
+ for i,(f,d,e)in enumerate(H(t,y,w)):
+  c=f-a;R[i+1]=R[i]+e*d*d;b=1
+  for k in B(5):
+   P[k][i+1]=P[k][i]+e*b
+   if k<3:Q[k][i+1]=Q[k][i]+e*b*d;
+   b*=c
+ return(P,Q,R,a,t,y,w)
+def sg(c,a,b):
+ return([c[0][k][b]-c[0][k][a]for k in B(5)],[c[1][k][b]-c[1][k][a]for k in B(3)])
 def bd(A,b):
- n=len(b);M=[ma[:]+[b[i]]for i,ma in enumerate(A)]
- for c in range(n):
-  lq=max(range(c,n),key=lambda r:abs(M[r][c]))
-  if abs(M[lq][c])<1e-12:return;
-  M[c],M[lq]=(M[lq],M[c]);d=M[c][c]
-  for r in range(n):
-   if r!=c and M[r][c]!=0:
+ n=C(b);M=[e[:]+[b[i]]for i,e in enumerate(A)]
+ for c in B(n):
+  a=D(B(c,n),key=lambda r:J(M[r][c]))
+  if J(M[a][c])<1e-12:return;
+  M[c],M[a]=(M[a],M[c]);d=M[c][c]
+  for r in B(n):
+   if r!=c and M[r][c]:
     f=M[r][c]/d
-    for k in range(c,n+1):M[r][k]-=f*M[c][k];
- return[M[i][n]/M[i][i]for i in range(n)]
-def av(pf,o,ad,an=None,wr=0):
- n=len(pf.t);tc=ad-pf.tref;i0=pf.idx(ad);cq,cr=pf.seg(0,n)
- if o==0:return([[cq[0]]],[cr[0]]);
+    for k in B(c,n+1):M[r][k]-=f*M[c][k];
+ return[M[i][n]/M[i][i]for i in B(n)]
+def ar(c,l,b):
+ return c[2][-1]-I((a*d for a,d in H(l,b)))
+def sh(P,Q,a):return([P[0],P[1]-a*P[0],P[2]-2*a*P[1]+a*a*P[0],P[3]-3*a*P[2]+3*a*a*P[1]-a**3*P[0],P[4]-4*a*P[3]+6*a*a*P[2]-4*a**3*P[1]+a**4*P[0]],[Q[0],Q[1]-a*Q[0],Q[2]-2*a*Q[1]+a*a*Q[0]]);
+r={4:(0,(((1,),(1,)),((),(0,1)))),5:(0,(((1,),(1,)),((),(0,1)),((),(0,0,1)))),6:(0,(((1,),(1,)),((),(0,0,1)))),7:(0,(((1,),(1,)),((),(1,)))),8:(1,(((1,),(1,),(1,)),((),(0,1),(25,)),((),(),(-25,1)))),9:(1,(((1,),(1,),(1,)),((),(0,1),(25,)))),10:(1,(((1,),(1,),(1,)),((),(),(-25,1)))),11:(0,(((1,),(1,)),((0,1),()),((),(0,1)))),12:(0,(((1,),(1,)),((0,1),()),((),(0,1)),((),(0,0,1)))),3:(2,(((1,),(1,),(1,)),((),(1,),()),((),(),(1,))))};TC={}
+def ag(o,m):
  if o in(1,2):
-  P,Q=pf.seg(i0,n)
-  if wr<=0:s1,s2,sy=(P[0],P[0],Q[0]);
-  else:i1=pf.idx(ad+wr);Pm,Qm=pf.seg(i0,i1);Pa,Qa=pf.seg(i1,n);s1=Pa[0]+(Pm[1]-tc*Pm[0])/wr;s2=Pa[0]+(Pm[2]-2*tc*Pm[1]+tc*tc*Pm[0])/(wr*wr);sy=Qa[0]+(Qm[1]-tc*Qm[0])/wr;
-  if o==1:return([[cq[0],s1],[s1,s2]],[cr[0],sy]);
-  sg=lb=lc=ld=0
-  for i in range(i0,n):
-   ti=pf.t[i]
-   if ti>ad+80:break;
-   g=exp(-(ti-ad)/2);wi=pf.w[i];sg+=wi*g;lb+=wi*g*g;lc+=wi*pf.y[i]*g
-   if wr<=0:ld+=wi*g;
-   else:ld+=wi*g*min((ti-ad)/wr,1);
-  return([[cq[0],s1,sg],[s1,s2,ld],[sg,ld,lb]],[cr[0],sy,lc])
- if o in(4,5,6):
-  P,Q=pf.seg(i0,n);U=[0]*5;U[0]=P[0];U[1]=P[1]-tc*P[0];U[2]=P[2]-2*tc*P[1]+tc*tc*P[0];U[3]=P[3]-3*tc*P[2]+3*tc*tc*P[1]-tc**3*P[0];U[4]=P[4]-4*tc*P[3]+6*tc*tc*P[2]-4*tc**3*P[1]+tc**4*P[0];V1=Q[1]-tc*Q[0];V2=Q[2]-2*tc*Q[1]+tc*tc*Q[0]
-  if o==4:return([[cq[0],U[1]],[U[1],U[2]]],[cr[0],V1]);
-  if o==6:return([[cq[0],U[2]],[U[2],U[4]]],[cr[0],V2]);
-  return([[cq[0],U[1],U[2]],[U[1],U[2],U[3]],[U[2],U[3],U[4]]],[cr[0],V1,V2])
- if o in(11,12):
-  Pp,Qp=pf.seg(0,i0);P,Q=pf.seg(i0,n);A0=Pp[0];A1=Pp[1]-tc*Pp[0];A2=Pp[2]-2*tc*Pp[1]+tc*tc*Pp[0];B1=P[1]-tc*P[0];B2=P[2]-2*tc*P[1]+tc*tc*P[0];B3=P[3]-3*tc*P[2]+3*tc*tc*P[1]-tc**3*P[0];B4=P[4]-4*tc*P[3]+6*tc*tc*P[2]-4*tc**3*P[1]+tc**4*P[0];VA=Qp[1]-tc*Qp[0];mo=Q[1]-tc*Q[0];nf=Q[2]-2*tc*Q[1]+tc*tc*Q[0]
-  if o==11:return([[cq[0],A1,B1],[A1,A2,0],[B1,0,B2]],[cr[0],VA,mo]);
-  return([[cq[0],A1,B1,B2],[A1,A2,0,0],[B1,0,B2,B3],[B2,0,B3,B4]],[cr[0],VA,mo,nf])
- if o==3:i2=pf.idx(an);P1,Q1=pf.seg(i0,i2);P2,Q2=pf.seg(i2,n);return([[cq[0],P1[0],P2[0]],[P1[0],P1[0],0],[P2[0],0,P2[0]]],[cr[0],Q1[0],Q2[0]]);
- if o==7:
-  P,Q=pf.seg(i0,n);lr=mp=mq=0
-  for i in range(i0,n):
-   ti=pf.t[i]
-   if ti>ad+400:break;
-   e1=exp(-(ti-ad)/15);wi=pf.w[i];lr+=wi*e1;mp+=wi*e1*e1;mq+=wi*pf.y[i]*e1
-  sg=P[0]-lr;lb=P[0]-2*lr+mp;lc=Q[0]-mq;return([[cq[0],sg],[sg,lb]],[cr[0],lc])
- if o in(8,9,10):
-  ik=pf.idx(ad+25);Pa,Qa=pf.seg(i0,ik);Pb,Qb=pf.seg(ik,n);ng=Pa[1]-tc*Pa[0];nh=Pa[2]-2*tc*Pa[1]+tc*tc*Pa[0];ls=Pb[1]-tc*Pb[0];ni=Pb[2]-2*tc*Pb[1]+tc*tc*Pb[0];nj=Qa[1]-tc*Qa[0];nk=Qb[1]-tc*Qb[0];K=25;fn=ng+K*Pb[0];fo=ls-K*Pb[0];gq=nh+K*K*Pb[0];gr=ni-2*K*ls+K*K*Pb[0];ev=K*(ls-K*Pb[0]);gs=nj+K*Qb[0];gt=nk-K*Qb[0]
-  if o==9:return([[cq[0],fn],[fn,gq]],[cr[0],gs]);
-  if o==10:return([[cq[0],fo],[fo,gr]],[cr[0],gt]);
-  return([[cq[0],fn,fo],[fn,gq,ev],[fo,ev,gr]],[cr[0],gs,gt])
- raise ValueError(o)
-def mk(o,ad,an,wr,ti):
- if o==0:return(1,);
- if o==1:
-  if ti<ad:r=0;
-  elif wr<=0 or ti>=ad+wr:r=1;
-  else:r=(ti-ad)/wr;
-  return(1,r)
+  d,b=(3,(((1,),(1,),(1,)),((),(0,1/m),(1,))))if m>0 else(0,(((1,),(1,)),((),(1,))))
+ else:d,b=r[o];
+ p=C(b);g=[(a,c,f,j+k,e*l)for a in B(p)for f,i in enumerate(b[a])for j,e in enumerate(i)if e for c in B(a,p)for k,l in enumerate(b[c][f])if l];h=[(a,f,j,e)for a in B(p)for f,i in enumerate(b[a])for j,e in enumerate(i)if e];return(d,g,h,p)
+def av(d,o,f,an=L,t=0):
+ n=C(d[4]);tc=f-d[3];r=bl(d[4],f)
+ if o==0:cq,cr=sg(d,0,n);return([[cq[0]]],[cr[0]]);
+ u=(o,t if o in(1,2)else 0);y=TC.get(u)
+ if y is L:y=TC[u]=ag(o,t);
+ m,aa,z,p=y;l=(0,r,n)if m==0 else(0,r,bl(d[4],f+25),n)if m==1 else(0,r,bl(d[4],an),n)if m==2 else(0,r,bl(d[4],f+t),n);k=[sh(*sg(d,l[i],l[i+1]),tc)for i in B(C(l)-1)];A=[[0]*p for _ in B(p)];b=[0]*p
+ for a,c,x,jk,e in aa:A[a][c]+=e*k[x][0][jk];
+ for a,x,j,e in z:b[a]+=e*k[x][1][j];
+ for a in B(p):
+  for c in B(a):A[a][c]=A[c][a];
  if o==2:
-  if ti<ad:return(1,0,0);
-  r=1 if wr<=0 or ti>=ad+wr else(ti-ad)/wr;return(1,r,exp(-(ti-ad)/2))
- if o==4:
-  return(1,ti-ad if ti>ad else 0)
- if o==11:
-  u=ti-ad;return(1,u if u<0 else 0,u if u>0 else 0)
- if o==12:
-  u=ti-ad;return(1,u if u<0 else 0,u if u>0 else 0,u*u if u>0 else 0)
- if o==5:
-  u=ti-ad if ti>ad else 0;return(1,u,u*u)
- if o==6:
-  u=ti-ad if ti>ad else 0;return(1,u*u)
+  q=lb=lc=w=0
+  for i in B(r,n):
+   s=d[4][i]
+   if s>f+80:break;
+   g=exp(-(s-f)/2);h=d[6][i];q+=h*g;lb+=h*g*g;lc+=h*d[5][i]*g;w+=h*g if t<=0 else h*g*F((s-f)/t,1)
+  return([[A[0][0],A[0][1],q],[A[0][1],A[1][1],w],[q,w,lb]],[b[0],b[1],lc])
  if o==7:
-  u=ti-ad if ti>ad else 0;return(1,1-exp(-u/15))
- if o==8:
-  u=ti-ad if ti>ad else 0;return(1,min(u,25),max(0,u-25))
- if o==9:
-  u=ti-ad if ti>ad else 0;return(1,min(u,25))
- if o==10:
-  u=ti-ad if ti>ad else 0;return(1,max(0,u-25))
- if ti<ad:up=0;
- elif wr>0 and ti<ad+wr:up=(ti-ad)/wr;
- elif ti<an:up=1;
- else:up=0;
- return(1,up,1 if ti>=an else 0)
-def hf(t,y,o,l,ad,an,wr):
- b0=l[0]
- if o==0:
-  return[yi-b0 for yi in y]
- b1=l[1]
- if o==1:
-  if wr<=0:
-   return[yi-b0-(b1 if ti>=ad else 0)for ti,yi in zip(t,y)]
-  bc=[]
-  for ti,yi in zip(t,y):
-   if ti<ad:bc.append(yi-b0);
-   elif ti>=ad+wr:bc.append(yi-b0-b1);
-   else:bc.append(yi-b0-b1*(ti-ad)/wr);
-  return bc
- if o==2:
-  b2=l[2];bc=[]
-  for ti,yi in zip(t,y):
-   if ti<ad:bc.append(yi-b0);
-   else:
-    r=1 if wr<=0 or ti>=ad+wr else(ti-ad)/wr;bc.append(yi-b0-b1*r-b2*exp(-(ti-ad)/2))
-  return bc
- if o==4:
-  return[yi-b0-b1*(ti-ad if ti>ad else 0)for ti,yi in zip(t,y)]
- if o==11:
-  b2=l[2];bc=[]
-  for ti,yi in zip(t,y):
-   u=ti-ad;bc.append(yi-b0-(b1*u if u<0 else b2*u))
-  return bc
- if o==12:
-  b2,b3=(l[2],l[3]);bc=[]
-  for ti,yi in zip(t,y):
-   u=ti-ad;bc.append(yi-b0-(b1*u if u<0 else b2*u+b3*u*u))
-  return bc
- if o==5:
-  b2=l[2];bc=[]
-  for ti,yi in zip(t,y):
-   u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*u-b2*u*u)
-  return bc
- if o==6:
-  bc=[]
-  for ti,yi in zip(t,y):
-   u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*u*u)
-  return bc
+  lr=mp=mq=0
+  for i in B(r,n):
+   s=d[4][i]
+   if s>f+400:break;
+   v=exp(-(s-f)/15);h=d[6][i];lr+=h*v;mp+=h*v*v;mq+=h*d[5][i]*v
+  A[0][1]-=lr;A[1][0]=A[0][1];A[1][1]+=mp-2*lr;b[1]-=mq
+ return(A,b)
+def aa(o,c,h,d,t):
+ a=[1]*C(t)
+ if o==0:return[a];
+ if o in(1,2):
+  r=[0 if b<c else 1 if d<=0 or b>=c+d else(b-c)/d for b in t]
+  if o==1:return[a,r];
+  return[a,r,[exp(-(b-c)/2)if b>=c else 0 for b in t]]
+ if o==3:
+  return[a,[0 if b<c else(b-c)/d if d>0 and b<c+d else 1 if b<h else 0 for b in t],[1 if b>=h else 0 for b in t]]
+ u=[b-c if b>c else 0 for b in t]
+ if o==4:return[a,u];
  if o==7:
-  bc=[]
-  for ti,yi in zip(t,y):
-   u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*(1-exp(-u/15)))
-  return bc
- if o==8:
-  b2=l[2];bc=[]
-  for ti,yi in zip(t,y):
-   u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*(u if u<25 else 25)-b2*(u-25 if u>25 else 0))
-  return bc
- if o==9:
-  bc=[]
-  for ti,yi in zip(t,y):
-   u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*(u if u<25 else 25))
-  return bc
- if o==10:
-  bc=[]
-  for ti,yi in zip(t,y):
-   u=ti-ad if ti>ad else 0;bc.append(yi-b0-b1*(u-25 if u>25 else 0))
-  return bc
- b2=l[2];bc=[]
- for ti,yi in zip(t,y):
-  if ti<ad:bc.append(yi-b0);
-  elif wr>0 and ti<ad+wr:bc.append(yi-b0-b1*(ti-ad)/wr);
-  elif ti<an:bc.append(yi-b0-b1);
-  else:bc.append(yi-b0-b2);
- return bc
-def bf(t,y,w,o,l,ad,an,wr,aa):
- c=4*aa;jt=c*c/6;fc=0
- for r,wi in zip(hf(t,y,o,l,ad,an,wr),w):
-  if-c<r<c:u=r/c;fc+=wi*jt*(1-(1-u*u)**3);
-  else:fc+=wi*jt;
- return fc/(aa*aa)
-def cd(t,y,w,o,ad,an,wr,aa,dk=4):
- m=len(t)
- if m==0:return(None,float('inf'),float('inf'));
- hk=[mk(o,ad,an,wr,t[i])for i in range(m)];p=len(hk[0]);k=1.5*aa;ct=4*aa;cw=list(w);l=None
- for it in range(dk):
-  A=[[0]*p for _ in range(p)];b=[0]*p
-  for i in range(m):
-   ph=hk[i];ci=cw[i];yi=y[i]
-   for a in range(p):
-    pa=ph[a]
-    if pa==0:continue;
-    b[a]+=ci*pa*yi;ma=A[a]
-    for c in range(p):ma[c]+=ci*pa*ph[c];
+  return[a,[1-exp(-x/15)for x in u]]
+ if o in(9,10,8):
+  g=[x if x<25 else 25 for x in u];i=[x-25 if x>25 else 0 for x in u];return[a,g,i]if o==8 else[a,g if o==9 else i]
+ f=[x*x for x in u]
+ if o==5:return[a,u,f];
+ if o==6:return[a,f];
+ e=[b-c if b<c else 0 for b in t];return[a,e,u]if o==11 else[a,e,u,f]
+def bf(t,y,w,o,l,j,k,i,a,b=L):
+ if b is L:b=aa(o,j,k,i,t);
+ d=G(y)
+ for n,m in H(l,b):
+  d=[h-n*p for h,p in H(d,m)]
+ c=4*a;f=c*c/6;e=0
+ for r,g in H(d,w):
+  if-c<r<c:u=r/c;v=1-u*u;e+=g*f*(1-v*v*v);
+  else:e+=g*f;
+ return e/(a*a)
+def cd(t,y,w,o,ad,an,wr,f,dk=4,cs=L):
+ m=C(t)
+ if m==0:return(L,1e9,1e9);
+ if cs is L:cs=aa(o,ad,an,wr,t);
+ p=C(cs);k=1.5*f;i=4*f;cw=G(w);l=L
+ def x(l):
+  a=[0]*m
+  for c,b in H(l,cs):
+   a=[g+c*d for g,d in H(a,b)]
+  return a
+ for it in B(dk):
+  A=[[0]*p for _ in B(p)];b=[0]*p
+  for a,ca in enumerate(cs):
+   h=G(map(mul,cw,ca));b[a]=I(map(mul,h,y))
+   for c in B(a,p):A[a][c]=A[c][a]=I(map(mul,h,cs[c]));
   nb=bd(A,b)
-  if nb is None:
-   if l is None:return(None,float('inf'),float('inf'));
+  if nb is L:
+   if l is L:return(L,1e9,1e9);
    break
-  l=nb
-  for i in range(m):
-   ph=hk[i];gu=0
-   for j in range(p):gu+=l[j]*ph[j];
-   r=abs(y[i]-gu)
-   if it<2:
-    cw[i]=w[i]*(1 if r<=k else k/r)
-   elif r<ct:u=r/ct;cw[i]=w[i]*(1-u*u)*(1-u*u);
-   else:cw[i]=0;
- rs=[]
- for i in range(m):
-  ph=hk[i];gu=0
-  for j in range(p):gu+=l[j]*ph[j];
-  rs.append(y[i]-gu)
- kk=1.5*aa;cc=4*aa;jt=cc*cc/6;ht=0;tt=0
- for r,wi in zip(rs,w):
-  a=r if r>=0 else-r;ht+=wi*(.5*r*r if a<=kk else kk*a-.5*kk*kk)
-  if-cc<r<cc:u=r/cc;tt+=wi*jt*(1-(1-u*u)**3);
-  else:tt+=wi*jt;
- s2=aa*aa;return(l,ht/s2,tt/s2)
-def du(o,l,U):
- if o in(4,6,7,9,10):return l[1]>=0;
+  l=nb;d=x(l);cw=[e*(1 if(a:=J(n-q))<=k else k/a)for n,q,e in H(y,d,w)]if it<2 else[e*(1-a/i*(a/i))*(1-a/i*(a/i))if(a:=J(n-q))<i else 0 for n,q,e in H(y,d,w)]
+ d=x(l);s=1.5*f;j=4*f;jt=j*j/6;hk=.5*s*s;ht=0;z=0
+ for n,q,e in H(y,d,w):
+  r=n-q;a=r if r>=0 else-r;ht+=e*(.5*r*r if a<=s else s*a-hk)
+  if-j<r<j:u=r/j;v=1-u*u;z+=e*jt*(1-v*v*v);
+  else:z+=e*jt;
+ s2=f*f;return(l,ht/s2,z/s2)
+def x(o,l,U):
  if o==5:return l[1]>=0 and l[1]+2*l[2]*U>=0;
  if o==8:return l[1]>=0 and l[2]>=0;
  if o==11:return l[2]>=0;
- if o==12:return l[2]>=0 and l[2]+2*l[3]*U>=0;
- return True
-def ce(t,y,w,o,ad,an,wr,aa,dk=4):
- U=t[-1]-ad if t else 0;l,bj,dz=cd(t,y,w,o,ad,an,wr,aa,dk)
- if l is None:return(None,float('inf'),o,float('inf'));
- if du(o,l,U):return(l,bj,o,dz);
- ae=[]
- if o==5:ae=[6,4];
- elif o==8:ae=[9,10];
- elif o==12:ae=[11];
- ao=None
- for ck in ae:
-  b2,c2,mu=cd(t,y,w,ck,ad,an,wr,aa,dk)
-  if b2 is not None and du(ck,b2,U):
-   if ao is None or mu<ao[0]:ao=(mu,b2,c2,ck);
- if ao is not None:return(ao[1],ao[2],ao[3],ao[0]);
- b0,c0,nl=cd(t,y,w,0,ad,an,wr,aa,dk);return(b0,c0,0,nl)
+ return l[2]>=0 and l[2]+2*l[3]*U>=0 if o==12 else l[1]>=0 if o in(4,6,7,9,10)else True
+def ce(t,y,w,o,b,e,d,g,j=4,i=L):
+ U=t[-1]-b if t else 0
+ if i is L:i=aa(o,b,e,d,t);
+ l,q,v=cd(t,y,w,o,b,e,d,g,j,i)
+ if l is L:return(L,1e9,o,1e9);
+ if x(o,l,U):return(l,q,o,v);
+ m={5:(6,4),8:(9,10),12:(11,)}.get(o,());a=[(s,h,n,k)for k in m for h,n,s in(cd(t,y,w,k,b,e,d,g,j),)if h is not L and x(k,h,U)]
+ if a:f=F(a,key=lambda c:c[0]);return(f[1],f[2],f[3],f[0]);
+ p,u,r=cd(t,y,w,0,b,e,d,g,j);return(p,u,0,r)
 def bg(o,l,U):
- if o==4:return l[1]*U;
- if o==5:return l[1]*U+l[2]*U*U;
- if o==6:return l[1]*U*U;
- if o==7:return l[1]*(1-exp(-U/15));
- if o==8:return l[1]*min(U,25)+l[2]*max(0,U-25);
- if o==9:return l[1]*min(U,25);
- if o==10:return l[1]*max(0,U-25);
- if o==11:return l[2]*U;
- if o==12:return l[2]*U+l[3]*U*U;
- return 0
-def ge(o,l,U):
- if o==0:return False;
- return bg(o,l,U)>0 if o in(4,5,6,7,8,9,10)or o in(11,12)else l[1]>0
-def dg(t,y,w,o,aq,aa,wr=0):
- pf=ee(t,y,w);aj=[]
- for ad in aq:
-  A,b=av(pf,o,ad,None,wr);l=bd(A,b)
-  if l is None:continue;
-  aj.append((bf(t,y,w,o,l,ad,None,wr,aa),ad,l))
- if not aj:return;
- aj.sort(key=lambda s:s[0]);dv=[s for s in aj if ge(o,s[2],t[-1]-s[1])];iw=dv if dv else aj;ch=[]
- for _,ad,_b in iw:
-  if all((abs(ad-r)>6 for r in ch)):ch.append(ad);
-  if len(ch)>=4:break;
- hl=[];eh=set()
- for ad in ch:
-  i=aq.index(ad)
-  for j in range(max(0,i-1),min(len(aq),i+2)):
-   if aq[j]not in eh:eh.add(aq[j]);hl.append(aq[j]);
- ao=None
- for ad in hl:
-  l,bj,ek,dz=ce(t,y,w,o,ad,None,wr,aa,dk=2)
-  if l is None:continue;
-  if ek==10:ek,ad=(4,ad+25);
-  up=ge(ek,l,t[-1]-ad);mr=(0 if up else 1,dz)
-  if ao is None or mr<ao[0]:ao=(mr,bj,ad,l,ek);
- if ao is None:return;
- return(ao[1],ao[2],ao[3],ao[4],ch)
-def fb(ta,ad):
- i=bl(ta,ad)
- if i<6 or len(ta)-i<7:return False;
- if ta[i-1]-ta[0]<10:return False;
- if ta[-1]-ta[i]<14:return False;
- return True
+ return bi(o,l,0,L,0,U)-l[0]if o>3 else 0
+def dg(t,y,w,o,g,r,k=0):
+ pf=ee(t,y,w);q=[(e,x,l)for e,x,l,kh in ac(pf,o,k,g,L)];f=[];h={}
+ for _e,a,l in q[:48]:v=aa(o,a,L,k,t);h[a]=v;f+=[(bf(t,y,w,o,l,a,L,k,r,v),a,l)];
+ if not f:return;
+ f.sort(key=lambda s:s[0]);u=[s for s in f if(bg(o,s[2],t[-1]-s[1])>0 if o>3 else s[2][1]>0)];iw=u if u else f;m=pk([a for _,a,_b in iw],4);p=G(m)
+ if m:
+  i=g.index(m[0])
+  for j in B(D(0,i-1),F(C(g),i+2)):
+   if g[j]not in p:p+=[g[j]];
+ b=[]
+ for a in p:
+  l,z,d,dz=ce(t,y,w,o,a,L,k,r,j=2,i=h.get(a))
+  if l is L:continue;
+  if d==10:d,a=(4,a+25);
+  b+=[((0 if(bg(d,l,t[-1]-a)>0 if d>3 else l[1]>0 if d else False)else 1,dz),z,a,l,d)]
+ if not b:return;
+ n=F(b,key=lambda c:c[0]);return(n[1],n[2],n[3],n[4],m)
 def ab(t,y,w,a,b):
- ys=[];ws=[]
- for i in range(len(t)):
-  if a<=t[i]<b:ys.append(y[i]);ws.append(w[i]);
- if not ys:return(None,0,0);
- return(he(ys,ws),sum(ws),len(ys))
+ d,f=(bl(t,a),bl(t,b));c,e=(y[d:f],w[d:f]);return(L,0,0)if not c else(g(c,e),I(e),C(c))
 def ak(t,y,w,a,b):
- m,sw,nn=ab(t,y,w,a,b)
- if nn>=3 or not t:return(m,sw,nn);
- lo,hi=(a,b)
- for _ in range(6):
-  ms=max(hi-lo,1);lo-=.5*ms;hi+=.5*ms;m,sw,nn=ab(t,y,w,max(lo,t[0]),min(hi,t[-1]+1))
-  if nn>=3:break;
- return(m,sw,nn)
-def bh(t,y,w,a,b,ju):
- fc=0;di=0
- for i in range(len(t)):
-  if a<=t[i]<b:
-   fc+=w[i]
-   if y[i]>ju:di+=w[i];
- return di/fc if fc>0 else 0
-def bp(aj,gj):
- if not aj:return gj;
- dl=min((s[0]for s in aj));hm=sorted(aj,key=lambda s:s[1]);ix=min(range(len(hm)),key=lambda i:hm[i][0]);gk=ix
- while gk>0 and hm[gk-1][0]<=dl+bv:gk-=1;
- gm=ix
- while gm<len(hm)-1 and hm[gm+1][0]<=dl+bv:gm+=1;
- kx=0;jn=0
- for c,ad in hm[gk:gm+1]:mt=exp(-(c-dl)/dt);kx+=mt*ad;jn+=mt;
- if jn<=0:return min(aj)[1];
- jv=kx/jn;gn=hm[gm][1]-hm[gk][1];jw=dh if gn<=10 else 0;return jv+jw*(hm[ix][1]-jv)
-def cf(t,y,w,ap,ae,an,aa,dw=False):
- pf=ee(t,y,w);aj=[];ar={}
- for tc in ae:
-  ao=None
-  for kd,w2 in ap:
-   kh=max(an,tc+.5)if kd==3 and an is not None else an;A,b=av(pf,kd,tc,kh,w2);l=bd(A,b)
-   if l is None:continue;
-   c=bf(t,y,w,kd,l,tc,kh,w2,aa)
-   if kd in(11,12):ha=l[1]*max(0,tc-t[0]);c+=min(25,2.5*(ha/(3*aa))**2);
-   if dw and((kd,w2)not in ar or c<ar[kd,w2]):ar[kd,w2]=c;
-   if ao is None or c<ao[0]:ao=(c,tc);
-  if ao is not None:aj.append(ao);
- if dw:return(aj,ar);
- return aj
-def et(t,y,w,ap,ae,an,aa,dk=2,hx=None):
- if len(ae)>18:
-  lt=cf(t,y,w,ap,ae,an,aa)
-  if lt:
-   mb,il=min(lt);lv=set((c for c,tc in lt if c<=mb+3));ff=[c for c in ae if abs(c-il)<=12 or c in lv or(hx is not None and abs(c-hx)<=10)]
-   if len(ff)<9:ff=sorted(ae,key=lambda c:abs(c-il))[:9];
-   if len(ff)>20:
-    st=len(ff)/20;ff=[ff[int(i*st)]for i in range(20)]
-   ae=ff
- aj=[]
- for tc in ae:
-  t2=an;ao=None
-  for kd,w2 in ap:
-   if kd==3 and t2 is not None:kh=max(t2,tc+.5);
-   else:kh=t2;
-   l,ii,ek,hq=ce(t,y,w,kd,tc,kh,w2,aa,dk)
-   if l is None:continue;
-   sc=hq
-   if ek in(11,12):ha=l[1]*max(0,tc-t[0]);sc+=min(25,2.5*(ha/(3*aa))**2);
-   jd=tc+25 if ek==10 else tc
-   if ao is None or sc<ao[0]:ao=(sc,jd);
-  if ao is not None:aj.append(ao);
- return aj
-def ef(tf,yf,o,fy,an,wr,aa,at,ay,aw,aq=None):
- if o in(4,5,6,7,8,9,10)or o in(11,12):
-  ap=[(kd,0)for kd in(4,5,7,8,11,12)]
- elif o in(1,2):
-  ap=[(kd,w)for kd in(1,2)for w in(0,1.5,4)]
- else:
-  ap=[(3,w)for w in(0,1.5,3)]
- go=fy;ei=aa;ae=list(aq)if aq else[x for x in at if fy-40<=x<=fy+20]
- if o==3 and an is not None:
-  ae=[x for x in ae if x<an-.5]
- if ae:
-  gv=et(at,ay,aw,ap,ae,an,ei,dk=2,hx=fy);go=bp(gv,fy)
-  if len(ap)>3:
-   on,ar=cf(at,ay,aw,ap,ae,an,ei,dw=True);nw=sorted(ar,key=lambda k:ar[k])[:3];ap=[c for c in ap if c in nw]or ap
- lo,hi=(go-45,go+25);wt,wy=(list(tf),list(yf));pb=400 if len(wt)>8000 else 600
- if len(wt)>pb:
-  lu=len(wt)/pb;kf=[int(i*lu)for i in range(pb)];wt=[wt[i]for i in kf];wy=[wy[i]for i in kf]
- ww=[1]*len(wt);ae=[]
- for i,ti in enumerate(wt):
-  if lo<=ti<=hi:
-   ae.append(ti)
-   if i+1<len(wt)and wt[i+1]<=hi:ae.append(.5*(ti+wt[i+1]));
- if not ae:return go;
- if len(ae)>48:
-  st=len(ae)/48;ae=[ae[int(i*st)]for i in range(48)]
- return bp(et(wt,wy,ww,ap,ae,an,ei,dk=3,hx=fy),go)
-def bi(o,l,ad,an,wr,tt):
- ph=mk(o,ad,an,wr,tt);return sum((l[j]*ph[j]for j in range(len(l))))
-def iu(ta,tn,yn,aa):
- if len(tn)<9:return;
- c0=af(yn[:-6])if len(yn)>12 else af(yn);kz=c0+max(.16,2.6*aa);iy=c0+max(.08,1.3*aa)
+ m,e,c=ab(t,y,w,a,b)
+ if c>=3 or not t:return(m,e,c);
+ f,d=(a,b)
+ for _ in B(6):
+  g=D(d-f,1);f-=.5*g;d+=.5*g;m,e,c=ab(t,y,w,D(f,t[0]),F(d,t[-1]+1))
+  if c>=3:break;
+ return(m,e,c)
+def bh(t,y,w,a,b,f):
+ c=0;d=0
+ for g,e in H(y[bl(t,a):bl(t,b)],w[bl(t,a):bl(t,b)]):
+  c+=e
+  if g>f:d+=e;
+ return d/c if c>0 else 0
+def bp(e,p):
+ if not e:return p;
+ f=F((s[0]for s in e));a=E(e,key=lambda s:s[1]);g=F(B(C(a)),key=lambda i:a[i][0]);b=g
+ while b>0 and a[b-1][0]<=f+3:b-=1;
+ d=g
+ while d<C(a)-1 and a[d+1][0]<=f+3:d+=1;
+ k=0;h=0
+ for c,o in a[b:d+1]:j=exp(f-c);k+=j*o;h+=j;
+ if h<=0:return F(e)[1];
+ l=k/h;m=a[d][1]-a[b][1];n=.65 if m<=10 else 0;return l+n*(a[g][1]-l)
+def ah(q,r):
+ if not q:return r;
+ m={}
+ for c,o in q:
+  if o not in m or c<m[o]:m[o]=c;
+ d=E(m.items());i=F(B(C(d)),key=lambda k:d[k][1]);g,j=d[i]
+ if 0<i<C(d)-1:
+  f,l=d[i-1];h,n=d[i+1];e=(f-g)*(f-h)*(g-h)
+  if e!=0:
+   a=(h*(j-l)+g*(l-n)+f*(n-j))/e;b=(h*h*(l-j)+g*g*(n-l)+f*f*(j-n))/e
+   if a>0:
+    p=-b/(2*a)
+    if f<=p<=h:return p;
+ return g
+def z(c,l,d,a,b):
+ if c in(11,12):e=l[1]*D(0,d-a);return F(60,7.5*(e/(3*b))**2);
+ return 0
+def cf(t,y,w,o,q,v,k,r=False):
+ x=ee(t,y,w);p=[];m={};a={};u={}
+ for b,d in o:
+  h=ac(x,b,d,q,v);a[b,d]={f:(e,l,n)for e,f,l,n in h}
+  if h:u[b,d]=h[0][1];
+ for f in q:
+  s=[(a[b,d][f][0],b,d)for b,d in o if f in a[b,d]]
+  if not s:continue;
+  g=F((e for e,_,_ in s));j=D(16*k*k,.12*g);i=L
+  for b,d in o:
+   if f not in a[b,d]:continue;
+   e,l,n=a[b,d][f]
+   if e>g+j and u.get((b,d))!=f:continue;
+   c=bf(t,y,w,b,l,f,n,d,k)+z(b,l,f,t[0],k)
+   if r and((b,d)not in m or c<m[b,d]):m[b,d]=c;
+   if i is L or c<i[0]:i=(c,f);
+  if i is not L:p+=[i];
+ return(p,m)if r else p
+def et(t,y,w,m,d,e,f,u=2,o=L):
+ if C(d)>18:
+  g=cf(t,y,w,m,d,e,f)
+  if g:
+   p,i=F(g);q=K((c for c,b in g if c<=p+3));h=[c for c in d if J(c-i)<=12 or c in q or(o is not L and J(c-o)<=10)]
+   if C(h)<9:h=E(d,key=lambda c:J(c-i))[:9];
+   d=aj(h,20)
+ n=[]
+ for b in d:
+  a=[(r+z(k,l,b,t[0],f),b+25 if k==10 else b)for j,s in m for l,v,k,r in(ce(t,y,w,j,b,D(e,b+.5)if j==3 and e is not L else e,s,f,u),)if l is not L]
+  if a:n+=[F(a,key=lambda c:c[0])];
+ return n
+def ac(g,f,i,h,d):
+ a=[(ar(g,l,b),c,l,e)for c in h for e in(D(d,c+.5)if f==3 and d is not L else d,)for A,b in(av(g,f,c,e,i),)for l in(bd(A,b),)if l is not L];a.sort(key=lambda s:s[0]);return a
+def q(s,t,y,w,i,g,r,n,m,f,h,e):
+ k=ac(s,i,n,g,r);a=[]
+ for u,d,l,q in k[:4*e]:c=bf(t,y,w,i,l,d,q,n,m)+z(i,l,d,t[0],m);a+=[(c,d)];
+ if not a:return(G(g),1e9);
+ a.sort();p=a[0][0];b={d for c,d in a if c<=p+h}|{d for c,d in a[:f]}
+ if C(b)>e:
+  b=K((d for c,d in a[:e]))
+ o=g.index(a[0][1])
+ for j in B(D(0,o-1),F(C(g),o+2)):b.add(g[j]);
+ return([d for d in g if d in b],p)
+def af(n,t,y,w,f,i,j,h,e,c,m):
+ a=[];b,o=q(n,t,y,w,f,j,h,i,e,14,7,c)
+ for d in b:
+  l,p,g,k=ce(t,y,w,f,d,h,i,e,m)
+  if l is L:continue;
+  a+=[(k+z(g,l,d,t[0],e),d+25 if g==10 else d)]
+ return(a,o)
+def ae(b,f):
+ if not b:return f;
+ g=F((c for c,_ in b));e=a=0
+ for c,h in b:
+  if c-g<=6:d=exp(-(c-g)/2);e+=d*h;a+=d;
+ return e/a if a>0 else f
+def ad(b,a):
+ if C(b)<=3:return b;
+ d=E(a,key=lambda k:a[k])[:3];return[c for c in b if c in d]or b
+def ef(tf,yf,o,p,m,wr,t,r,y,u,aq=L):
+ j=[(l,0)for l in(4,5,6,7,8,11,12)]if o>3 else[(l,w)for l in(1,2)for w in(0,1.5,4)]if o in(1,2)else[(3,w)for w in(0,1.5,3)];k=p;e=G(aq)if aq else[x for x in r if p-40<=x<=p+20]
+ if o==3 and m is not L:
+  e=[x for x in e if x<m-.5]
+ d=o>3
+ if e:
+  if d:
+   g=[];ac=ee(r,y,u);f={}
+   for l,v in j:
+    a,f[l,v]=af(ac,r,y,u,l,v,e,m,t,24,2)
+    if a:g+=[F(a)];
+   k=ae(g,p);j=ad(j,f)
+  else:
+   gv=et(r,y,u,j,e,m,t,u=2,o=p);k=bp(gv,p)
+   if C(j)>3:j=ad(j,cf(r,y,u,j,e,m,t,r=True)[1]);
+ lo,z=(k-50,k+35)if d else(k-45,k+25);b,q=(tf,yf);pb=400 if C(b)>8000 else 600
+ if C(b)>pb:
+  kf=aj(G(B(C(b))),pb);b=[b[i]for i in kf];q=[q[i]for i in kf]
+ ww=[1]*C(b);e=[]
+ for i,ti in enumerate(b):
+  if lo<=ti<=z:
+   e+=[ti]
+   if i+1<C(b)and b[i+1]<=z:e+=[.5*(ti+b[i+1])];
+ if not e:return k;
+ s=96 if d else 48
+ if d:
+  gx=lo;h=[];n=.75 if b[-1]-b[0]<=1500 else 1.25
+  while gx<=z:h+=[gx];gx+=n;
+  e=E(K(e)|K(h));s=160 if b[-1]-b[0]<=1500 else 120
+ e=aj(e,s)
+ if d:
+  g=[];aa=ee(b,q,ww)
+  for l,v in j:
+   a=af(aa,b,q,ww,l,v,e,m,t,32,3)[0]
+   if a:
+    g+=[(F((c for c,_ in a)),ah(a,k))]
+  return ae(g,k)
+ return bp(et(b,q,ww,j,e,m,t,u=2,o=p),k)
+def bi(o,l,c,e,b,d):
+ a=aa(o,c,e,b,[d]);return I((l[j]*a[j][0]for j in B(C(l))))
+def iu(g,d,a,n):
+ if C(d)<9:return;
+ m=bo(a[:-6],.5)if C(a)>12 else bo(a,.5);h=m+D(.16,2.6*n);w=m+D(.08,1.3*n)
  for k in(2,3,4,5):
-  if len(tn)<k+3:continue;
-  ew=yn[-k:]
-  if af(ew)<=kz:continue;
-  if sum((1 for v in ew if v>iy))<k-1:continue;
-  if sum((1 for v in ew if v>kz))<2:continue;
-  cn=yn[-k-3:-k]if len(yn)>=k+3 else yn[:-k]
-  if cn and af(cn)>kz+.25*aa:continue;
-  ah=tn[-k];kg=k
-  while kg<6 and len(tn)>kg and(yn[-kg-1]>kz):kg+=1;ah=tn[-kg];
-  le=None
-  for x in ta:
-   if x<ah:le=x;
-   else:break;
-  if le is None:continue;
-  ho=sum((1 for x in ta if x>=ah));hp=ta[-1]-.5*(le+ah)<7 or(ho<=6 and ta[-1]-ah<14)
-  if not hp:continue;
-  dm=af(ew);gw=False;cs=tn[:-k];ea=yn[:-k];oz=-1e+18
-  for i in range(len(cs)):
-   if ea[i]<dm-.1 or cs[i]<oz+2:continue;
-   oz=cs[i];j=br(cs,cs[i]+10);ff=ea[i:j]
-   if len(ff)>60:
-    pc=len(ff)/60;ff=[ff[int(q*pc)]for q in range(60)]
-   if len(ff)>=3 and af(ff)>=dm-.1:gw=True;break;
-  if gw:continue;
-  bz=ah-le
-  if bz>=3 and ew[0]>=max(ew)-1e-09 and(ew[-1]<c0+.55*(ew[0]-c0)):continue;
-  return ah
+  b=a[-k:];p=bo(b,.5)
+  if p<=h:continue;
+  if I((v>w for v in b))<k-1:continue;
+  if I((v>h for v in b))<2:continue;
+  r=a[D(0,C(a)-k-3):-k]
+  if r and bo(r,.5)>h+.25*n:continue;
+  c=d[-k];f=k
+  while f<6 and C(d)>f and(a[-f-1]>h):f+=1;c=d[-f];
+  o=bl(g,c)
+  if o==0:continue;
+  t=g[o-1];y=C(g)-o;z=g[-1]-.5*(t+c)<7 or(y<=6 and g[-1]-c<14)
+  if not z:continue;
+  s=False;e=d[:-k];u=a[:-k];q=-1e+18
+  for i in B(C(e)):
+   if u[i]<p-.1 or e[i]<q+2:continue;
+   q=e[i];j=br(e,e[i]+10);l=u[i:j];l=aj(l,60)
+   if C(l)>=3 and bo(l,.5)>=p-.1:s=True;break;
+  if s:continue;
+  x=c-t
+  if x>=3 and b[0]>=D(b)-1e-09 and(b[-1]<m+.55*(b[0]-m)):continue;
+  return c
  return
-def solve(t,v):
- dc,al,cj,tf,yf,ga,ta,ya,gl,gx=cy(t,v)
- if cj is None or gx<=0 or len(ta)>600:return(dc,al);
- o,tc,t2,wr,l=cj;jx=[];fl=0
- for j in range(len(tf)):
-  nm=yf[j]-(gx if ga[j]else 0);gy=nm-bi(o,l,tc,t2,wr,tf[j])<-.5*gx;jx.append(gy)
-  if gy!=ga[j]:fl+=1;
- if fl<2:return(dc,al);
- fm=list(ya);jj=0
- for i in range(len(ta)):
-  if not gl[i]:
-   if jx[jj]:fm[i]=ya[i]+gx;
-   jj+=1
- ja,jb,no,np,nq,ok,nr,ns,nt,ol=cy(t,v,fm,gx);return(ja,jb)
-def cy(t,v,dx=None,hn=0):
- n=len(t);y=[log(max(vi,1e-12))for vi in v];am=er(t,y);ta=[t[i]for i in range(n)if am[i]];ya=[y[i]for i in range(n)if am[i]]
- if len(ta)<15:return(4,None,None,[],[],[],ta,ya,[],0);
- if ta[-1]-ta[0]<14:return(4,None,None,[],[],[],ta,ya,[],0);
- if dx is None:el,ex=ed(ta,ya);
- else:el,ex=(dx,hn);
- gl=dr(ta,el);tf=[ta[i]for i in range(len(ta))if not gl[i]];yf=[el[i]for i in range(len(ta))if not gl[i]]
- if len(tf)<10:return(4,None,None,tf,yf,[],ta,ya,gl,ex);
- at,ay,aw=de(tf,yf);ay,yf=ds(at,ay,tf,yf);fz=[yf[i+1]-yf[i]for i in range(len(yf)-1)];db=[yf[i+1]-yf[i]for i in range(len(yf)-1)if tf[i+1]-tf[i]<=3];hy=db if len(db)>=8 else fz;md=af(hy);aa=max(.02,1.15*1.4826*af([abs(d-md)for d in hy])/sqrt(2));nu,cu,om=cd(at,ay,aw,0,at[0],None,0,aa);cl=iu(ta,tf,yf,aa);cm=[x for x in at if fb(ta,x)];ej=72 if len(at)>250 else 100
- if len(cm)>ej:
-  st=len(cm)/ej;aq=[cm[int(i*st)]for i in range(ej)]
- else:aq=cm;
- dc,al=(3,None);au=None
+def j(t,v):
+ h,d,k,n,u,f,m,e,x,c=y(t,v)
+ if k is L or c<=0 or C(m)>600:return(h,d);
+ o,q,w,p,l=k;g=[u[j]-(c if f[j]else 0)-bi(o,l,q,w,p,n[j])<-.5*c for j in B(C(n))]
+ if I((a!=b for a,b in H(g,f)))<4:return(h,d);
+ s=iter(g);r=[e[i]+c if not x[i]and next(s)else e[i]for i in B(C(m))];return y(t,v,r,c)[:2]
+def an(d,e,b,a=L):
+ for c in d:
+  g,f=a(c)if a else c
+  if all((J(g-(a(p)if a else p)[0])>3 or J(f-(a(p)if a else p)[1])>3 for p in b)):b+=[c];
+  if C(b)>=e:break;
+ return b
+def aj(X,n):
+ if C(X)>n:
+  a=C(X)/n;return[X[int(i*a)]for i in B(n)]
+ return X
+def ao(a,b,e,d):
+ c=a.index(d)
+ for j in B(D(0,c-1),F(C(a),c+2)):
+  if a[j]not in b:b.add(a[j]);e+=[a[j]];
+def pk(b,c):
+ a=[]
+ for d in b:
+  if all((J(d-r)>6 for r in a)):a+=[d];
+  if C(a)>=c:break;
+ return a
+def ap(h,l,k,c,b,f,d):
+ g=[]
+ for a in l:
+  i,p,n=h(a-c,a);j,o,m=h(a,a+b)
+  if i is L or j is L or n<3 or(m<3):continue;
+  g+=[(f*(j-i),a)]
+ g.sort(key=lambda s:-s[0]);return pk([a for e,a in g if e>=D(.1,2.2*k)],d)
+def y(t,v,dx=L,hn=0):
+ n=C(t);y=[log(D(vi,1e-12))for vi in v];am=er(t,y);k=[x for x,m in H(t,am)if m];ya=[x for x,m in H(y,am)if m]
+ if C(k)<15 or k[-1]-k[0]<14:return(4,L,L,[],[],[],k,ya,[],0);
+ el,ex=ed(k,ya)if dx is L else(dx,hn);gl=dr(k,el);h=[x for x,g in H(k,gl)if not g];u=[x for x,g in H(el,gl)if not g]
+ if C(h)<10:return(4,L,L,h,u,[],k,ya,gl,ex);
+ at,ay,aw=de(h,u);ay,u=ds(at,ay,h,u);A0,T=(at[0],at[-1])
+ def AB(a,b):return ab(at,ay,aw,a,b);
+ def AK(a,b):return ak(at,ay,aw,a,b);
+ def BH(a,b,c):return bh(at,ay,aw,a,b,c);
+ def CE(o,d,c,a,b):return ce(at,ay,aw,o,d,c,a,aa,j=b);
+ db=[b-a for a,b,x,z in H(u,u[1:],h,h[1:])if z-x<=3];hy=db if C(db)>=8 else[b-a for a,b in H(u,u[1:])];md=bo(hy,.5);aa=D(.02,1.15*1.4826*bo([J(d-md)for d in hy],.5)/sqrt(2));nu,cu,om=cd(at,ay,aw,0,A0,L,0,aa);cl=iu(k,h,u,aa);cm=[x for x in at if(i:=bl(k,x))>=6 and C(k)-i>=7 and(k[i-1]-k[0]>=10)and(k[-1]-k[i]>=14)];ej=72 if C(at)>250 or T-A0>1500 else 100;aq=aj(cm,ej);dc,al=(3,L);au=L
  if aq:
-  ac=None;co=[]
-  for ic,nx in((1,(0,1.5,4)),(2,(0,2.5))):
-   for wr in nx:
-    r=dg(at,ay,aw,ic,aq,aa,wr=wr)
-    if r and(ac is None or r[0]<ac[0]):ac=(r[0],r[1],r[2],wr,ic);co=r[4];
-  z=None
-  for o in(4,5,7,8):
-   r=dg(at,ay,aw,o,aq,aa)
-   if r and(z is None or r[0]<z[0]):z=(r[0],r[1],r[2],r[3]);
-  jc=None
-  if ac is not None:
-   ey=[];eh=set()
-   for mv in co:
-    i1=aq.index(mv)if mv in aq else 0
-    for j in range(max(0,i1-1),min(len(aq),i1+2)):
-     if aq[j]not in eh:eh.add(aq[j]);ey.append(aq[j]);
-   je=[]
-   for ad in aq:
-    ez,mg,lh=ab(at,ay,aw,ad-25,ad);dp,na,li=ab(at,ay,aw,ad,ad+12)
-    if ez is None or dp is None or lh<3 or(li<3):continue;
-    je.append((dp-ez,ad))
-   je.sort(key=lambda s:-s[0]);fp=[]
-   for e,ad in je:
-    if e<max(.1,2.2*aa):break;
-    if all((abs(ad-p)>6 for p in fp)):fp.append(ad);
-    if len(fp)>=8:break;
-   for ad in fp:
-    i1=aq.index(ad)
-    for j in range(max(0,i1-1),min(len(aq),i1+2)):
-     if aq[j]not in eh:eh.add(aq[j]);ey.append(aq[j]);
-   sm=[af(ay[max(0,i-1):i+2])for i in range(len(ay))];fq=af(sm);ie=fq+.35*(bo(sm,.9)-fq);dd=[];fg=None
-   for i in range(1,len(at)):
+  cs=[(r[0],r[1],r[2],j,ic,r[4])for ic,nx in((1,(0,1.5,4)),(2,(0,2.5)))for j in nx for r in(dg(at,ay,aw,ic,aq,aa,k=j),)if r];ac=F(cs,key=lambda c:c[0])if cs else L;w=ac[:5]if ac else L;co=ac[5]if ac else[];zs=[(r[0],r[1],r[2],r[3])for o in(4,5,6,7,8)for r in(dg(at,ay,aw,o,aq,aa),)if r];z=F(zs,key=lambda c:c[0])if zs else L
+  if w is not L:
+   ey=[];eh=K()
+   for mv in co:ao(aq,eh,ey,mv);
+   for ad in ap(AB,aq,aa,25,12,1,8):ao(aq,eh,ey,ad);
+   sm=[bo(ay[D(0,i-1):i+2],.5)for i in B(C(ay))];fq=bo(sm,.5);ie=fq+.35*(bo(sm,.9)-fq);dd=[];fg=L
+   for i in B(1,C(at)):
     if sm[i-1]<=ie<sm[i]:
      fg=at[i]
-     if fg not in eh:eh.add(fg);ey.append(fg);
-    elif sm[i-1]>ie>=sm[i]and fg is not None:dd.append((fg,at[i]));fg=None;
-   dn=[x for x in at if min(ey)+1<x<=at[-1]-.5]
-   if len(dn)>36:
-    st=len(dn)/36;dn=[dn[int(i*st)]for i in range(36)]
-   jf=[]
-   for ad in aq:
-    ez,mg,lh=ab(at,ay,aw,ad-12,ad);dp,na,li=ab(at,ay,aw,ad,ad+25)
-    if ez is None or dp is None or lh<3 or(li<3):continue;
-    jf.append((ez-dp,ad))
-   jf.sort(key=lambda s:-s[0]);em=[]
-   for e,ad in jf:
-    if e<max(.1,2.2*aa):break;
-    if all((abs(ad-p)>6 for p in em)):em.append(ad);
-    if len(em)>=6:break;
-   dn=sorted(set(dn)|set(em));ki=ee(at,ay,aw);jg=[]
-   for tc in ey:
-    for t2 in dn:
-     if t2<=tc+.5:continue;
-     A,b=av(ki,3,tc,t2,0);l=bd(A,b)
-     if l is None or l[1]<=.05:continue;
-     jg.append((bf(at,ay,aw,3,l,tc,t2,0,aa),tc,t2))
-   jg.sort();ai=[]
-   for _c,tc,t2 in jg:
-    if all((abs(tc-p[0])>3 or abs(t2-p[1])>3 for p in ai)):ai.append((tc,t2));
-    if len(ai)>=12:break;
-   for cp in dd:
-    if all((abs(cp[0]-p[0])>3 or abs(cp[1]-p[1])>3 for p in ai)):ai.append(cp);
-    if len(ai)>=16:break;
-   fh=[];ig=[]
-   for tc,t2 in ai:
-    for wr in(0,2):
-     l,bj,nc,dz=ce(at,ay,aw,3,tc,t2,wr,aa,dk=3)
-     if l is None:continue;
-     ig.append((dz,bj,tc,l,t2,wr))
-     if l[1]>.08 and l[2]<.65*l[1]:fh.append((dz,bj,tc,l,t2,wr));
-   iw=fh if fh else ig;ba=[]
-   for kj in sorted(iw):
-    mh,bj,tc,l,t2,wr=kj
-    if all((abs(tc-c[1])>3 or abs(t2-c[3])>3 for c in ba)):ba.append((bj,tc,l,t2,wr));
-    if len(ba)>=3:break;
+     if fg not in eh:eh.add(fg);ey+=[fg];
+    elif sm[i-1]>ie>=sm[i]and fg is not L:dd+=[(fg,at[i])];fg=L;
+   dn=[x for x in at if F(ey)+1<x<=T-.5];dn=aj(dn,36 if T-A0<=1500 else 28);dn=E(K(dn)|K(ap(AB,aq,aa,12,25,-1,6)));ki=ee(at,ay,aw);ae=[(ar(ki,l,b),e,f,l)for e in ey for f in dn if f>e+.5 for A,b in(av(ki,3,e,f,0),)for l in(bd(A,b),)if l is not L and l[1]>.05];ae.sort(key=lambda s:s[0]);jg=[(bf(at,ay,aw,3,l,e,f,0,aa),e,f)for _e,e,f,l in ae[:72]];jg.sort();ai=an([(e,f)for _c,e,f in jg],12,[]);ai=an(dd,16,ai);ig=[(dz,bj,e,l,f,j)for e,f in ai for j in(0,2)for l,bj,nc,dz in(CE(3,e,f,j,3),)if l is not L];fh=[x for x in ig if x[3][1]>.08 and x[3][2]<.65*x[3][1]];ba=[(kj[1],kj[2],kj[3],kj[4],kj[5])for kj in an(E(fh if fh else ig),3,[],a=lambda kj:(kj[2],kj[4]))]
    for hl in ba:
-    bj,tc,l,t2,wr=hl;ax=[x for x in at if tc+1<=x<=at[-1]-.5]
-    if len(ax)>28:
-     st=len(ax)/28;ax=[ax[int(i*st)]for i in range(28)]
-    ji=[];nz=ee(at,ay,aw)
-    for jp in ax:
-     A,b=av(nz,3,tc,jp,0);ft=bd(A,b)
-     if ft is not None:ji.append((bf(at,ay,aw,3,ft,tc,jp,0,aa),jp));
+    bj,e,l,f,j=hl;ax=aj([x for x in at if e+1<=x<=T-.5],28);ji=[(bf(at,ay,aw,3,ft,e,jp,0,aa),jp)for jp in ax for A,b in(av(ki,3,e,jp,0),)for ft in(bd(A,b),)if ft is not L]
     if ji:
-     ob=min(ji)[1];hd=[x for x in ax if abs(x-ob)<=12]or ax
-     if len(hd)>8:
-      st=len(hd)/8;hd=[hd[int(i*st)]for i in range(8)]
-     ax=hd
-    en=[]
-    for jp in ax:
-     ft,ii,nc,mj=ce(at,ay,aw,3,tc,jp,wr,aa,dk=2)
-     if ft is not None:en.append((mj,jp));
-    if en:t2=bp(en,t2);
-    l,bj,nc,oc=ce(at,ay,aw,3,tc,t2,wr,aa,dk=3)
-    if l is None:continue;
-    ag,mg,mi=ab(at,ay,aw,max(at[0],tc-45),tc);cv,op,od=ab(at,ay,aw,tc,t2);kq=t2+.6*(at[-1]-t2);df,oe,of=ak(at,ay,aw,kq,at[-1]+1)
-    if ag is None or cv is None or df is None:continue;
-    bb=cv-ag;se=1.25*aa*sqrt(1/max(mi,1)+1/max(od,1));im=[ay[i]for i in range(len(at))if tc<=at[i]<t2];jk=bo(im,.75)if im else cv;fr=jk-ag;eb=(df-ag)/fr if fr>0 else 1;az=[tf[i]for i in range(len(tf))if tc<=tf[i]<t2 and yf[i]>ag+.35*bb];hr=sum((1 for i in range(len(tf))if tf[i]>=t2));fe=bh(at,ay,aw,tc,t2,ag+.4*bb);hb=[ay[i]for i in range(len(at))if max(at[0],tc-35)<=at[i]<tc];hs=bo(hb,.75)if len(hb)>=5 else ag;io=(t2-tc)/3;fu,oq,mw=ak(at,ay,aw,tc,tc+io);fj,ot,oa=ak(at,ay,aw,t2-io,t2);ir,ou,og=ak(at,ay,aw,tc+2,tc+7);eo=[(tf[i],yf[i])for i in range(len(tf))if tc<=tf[i]<t2];jl=max(eo,key=lambda p:p[1])[0]if eo else tc;jm=max((p[1]for p in eo),default=ag);gb=fu is not None and fj is not None and(ir is not None)and(fu-fj>=.5*bb)and(jm>=ag+.7*bb)and(jl<=tc+.3*(t2-tc))and(fj<ag+.5*bb)and(ir<ag+.4*bb);hu=len(az)>=3 and az[-1]-az[0]>=1 or(len(az)>=2 and az[-1]-az[0]>=1.5)or(len(az)>=2 and fe>=.9 and(bb>=.3));fi=bb;kr=bh(at,ay,aw,max(at[0],tc-90),tc,ag+.5*bb)
-    if cu-bj>=13 and fi>=max(.16,3*se)and(kr<=.4)and(l[1]>.1)and(eb<=.5 or(eb<=.58 and cv-df>=.3*bb))and(cv-df>=.35*bb)and(cv>=hs+max(.03,.12*bb))and(1<=t2-tc<=120)and hu and(hr>=2)and(fe>=.5)and(not gb)and(ac is None or bj<=ac[0]+10):au=(2,3,tc,t2,wr,l,bj);break;
-  def dy(bb,ad):
-   oo,ks,mw=ab(at,ay,aw,at[0]-1,ad);no,ip,oa=ab(at,ay,aw,ad,at[-1]+1)
-   if ks<=0 or ip<=0:return False;
-   se=1.4*aa*sqrt(1/ks+1/ip);return bb>=max(.13,3.5*se)
-  gz=15
-  if au is None:
+     ob=F(ji)[1];ax=aj([x for x in ax if J(x-ob)<=12]or ax,8)
+    en=[(mj,jp)for jp in ax for ft,ii,nc,mj in(CE(3,e,jp,j,2),)if ft is not L]
+    if en:f=bp(en,f);
+    l,bj,nc,oc=CE(3,e,f,j,3)
+    if l is L:continue;
+    q,mg,mi=AB(D(A0,e-45),e);cv,op,od=AB(e,f);df,oe,of=AK(f+.6*(T-f),T+1)
+    if q is L or cv is L or df is L:continue;
+    bb=cv-q;se=1.25*aa*sqrt(1/D(mi,1)+1/D(od,1));j0,j1=(bl(at,e),bl(at,f));im=ay[j0:j1];jk=bo(im,.75)if im else cv;fr=jk-q;eb=(df-q)/fr if fr>0 else 1;i0,i1=(bl(h,e),bl(h,f));az=[h[i]for i in B(i0,i1)if u[i]>q+.35*bb];hr=C(h)-i1;fe=BH(e,f,q+.4*bb);hb=ay[bl(at,D(A0,e-35)):j0];hs=bo(hb,.75)if C(hb)>=5 else q;io=(f-e)/3;fu,oq,mw=AK(e,e+io);fj,ot,oa=AK(f-io,f);ir,ou,og=AK(e+2,e+7);eo=G(H(h[i0:i1],u[i0:i1]));jl,jm=D(eo,key=lambda p:p[1])if eo else(e,q);gb=L not in(fu,fj,ir)and fu-fj>=.5*bb and(jm>=q+.7*bb)and(jl<=e+.3*(f-e))and(fj<q+.5*bb)and(ir<q+.4*bb);nz=C(az);sp=az[-1]-az[0]if nz>=2 else 0;hu=nz>=2 and(sp>=1.5 or(nz>=3 and sp>=1)or(fe>=.9 and bb>=.3));kr=BH(D(A0,e-90),e,q+.5*bb)
+    if cu-bj>=13 and bb>=D(.16,3*se)and(kr<=.4)and(l[1]>.1)and(eb<=.58)and(cv-df>=.35*bb)and(cv>=hs+D(.03,.12*bb))and(1<=f-e<=120)and hu and(hr>=2)and(fe>=.5)and(not gb)and(w is L or bj<=w[0]+10):au=(2,3,e,f,j,l,bj);break;
+  def dy(d,a):b=AB(A0-1,a)[1];c=AB(a,T+1)[1];return b>0 and c>0 and(d>=D(.13,3.5*(1.4*aa*sqrt(1/b+1/c))));
+  if au is L:
    bu=False;bk=False
-   if ac is not None:
-    bj,tc,l,wr,ov=ac;ag,mg,lh=ab(at,ay,aw,at[0]-1,tc);bs,na,li=ab(at,ay,aw,tc+wr,at[-1]+1)
-    if cu-bj>=gz and l[1]>0 and dy(l[1],tc)and(ag is not None)and(bs is not None)and(bs-ag>=.5*l[1])and(bh(at,ay,aw,tc+wr,at[-1]+1,l[0]+.5*l[1])>=.55):bu=True;
-   if z is not None:
-    bj,tc,l,o=z;U=at[-1]-tc;fc=bg(o,l,U);iq=at[-1]-max(3,U/3);fv,ow,ox=ab(at,ay,aw,iq,at[-1]+1)
-    if cu-bj>=gz and fc>0 and dy(fc,tc)and(bh(at,ay,aw,iq,at[-1]+1,l[0]+.5*fc)>=.5 or(fv is not None and fv>=l[0]+.5*fc)):bk=True;
+   if w is not L:
+    bj,e,l,j,ov=w;q,mg,lh=AB(A0-1,e);bs,na,li=AB(e+j,T+1)
+    if cu-bj>=15 and l[1]>0 and dy(l[1],e)and(q is not L)and(bs is not L)and(bs-q>=.5*l[1])and(BH(e+j,T+1,l[0]+.5*l[1])>=.55):bu=True;
+   if z is not L:
+    bj,e,l,o=z;U=T-e;fc=bg(o,l,U);iq=T-D(3,U/3);fv,ow,ox=AB(iq,T+1)
+    if cu-bj>=15 and fc>0 and dy(fc,e)and(BH(iq,T+1,l[0]+.5*fc)>=.5 or(fv is not L and fv>=l[0]+.5*fc)):bk=True;
    if bu or bk:
-    def jh(ep,fw):
-     cx=at[-1]-ep;m1,w1,mw=ak(at,ay,aw,ep+fw*cx,ep+(fw+.3)*cx);m3,w3,og=ak(at,ay,aw,at[-1]-cx/3,at[-1]+1)
-     if m1 is None or m3 is None:return(0,1);
-     se=1.4*aa*sqrt(1/max(w1,1e-09)+1/max(w3,1e-09));return(m3-m1,se)
-    fx,kv=jh(ac[1]+ac[3],0)if bu else(0,1);gc=ac[2][1]if bu else 0;fs=bg(z[3],z[2],at[-1]-z[1])if bk else 0;ca=0
+    def jh(a,d):
+     b=T-a;c,f,i=AK(a+d*b,a+(d+.3)*b);e,g,h=AK(T-b/3,T+1);return(0,1)if c is L or e is L else(e-c,1.4*aa*sqrt(1/D(f,1e-09)+1/D(g,1e-09)))
+    fx,kv=jh(w[1]+w[3],0)if bu else(0,1);gc=w[2][1]if bu else 0;fs=bg(z[3],z[2],T-z[1])if bk else 0;ca=0
     if bk:
-     def mc(o,l,ad):oh=at[-1]-ad;return bi(o,l,ad,None,0,at[-1])-bi(o,l,ad,None,0,ad+.6*oh);
-     ca=mc(z[3],z[2],z[1]);b2,c2,oi,lf=ce(at,ay,aw,5,z[1],None,0,aa,dk=3)
-     if b2 is not None and c2<=z[0]+6:ca=max(ca,mc(oi,b2,z[1]));
-     b1,c1,oj,oy=ce(at,ay,aw,4,z[1],None,0,aa,dk=3)
-     if b1 is not None and c1<=z[0]+8:ca=max(ca,mc(oj,b1,z[1]));
-    kt=fx>=max(.07,2.2*kv,.15*gc);ku=ca>=.05*fs;be=False
-    if bk and bu:
-     if z[0]<=ac[0]-3 and ku:be=True;
-     elif ac[0]<=z[0]-6:be=False;
-     elif ca>=.16*fs and fx>=max(.05,1.5*kv):be=True;
-    elif bk:be=True;
-    if be:au=(0,z[3],z[1],None,0,z[2],z[0]);
-    elif bu:au=(1,ac[4],ac[1],None,ac[3],ac[2],ac[0]);
-    elif bk:au=(0,z[3],z[1],None,0,z[2],z[0]);
-  if au is not None:
-   me,o,tc,t2,wr,l,bj=au
+     def mc(o,l,a):return bi(o,l,a,L,0,T)-bi(o,l,a,L,0,a+.6*(T-a));
+     ca=mc(z[3],z[2],z[1])
+     for kd,ah in((5,6),(4,8)):
+      b2,c2,oi,lf=CE(kd,z[1],L,0,3)
+      if b2 is not L and c2<=z[0]+ah:ca=D(ca,mc(oi,b2,z[1]));
+    af=ca>=.16*fs;be=bk and(not bu or(af and fx>=D(.1,2.2*kv,.15*gc))or(z[0]<=w[0]-3 and ca>=.05*fs)or(w[0]>z[0]-6 and af and(fx>=D(.07,1.5*kv))));au=(1,w[4],w[1],L,w[3],w[2],w[0])if bu and(not be)else(0,z[3],z[1],L,0,z[2],z[0])
+  if au is not L:
+   me,o,e,f,j,l,bj=au
    if me==1:
-    hc=[x for x in ta if x<tc];bz=tc-hc[-1]if hc else 0
+    ii=bl(k,e);bz=e-k[ii-1]if ii else 0
     if bz>=3:
-     ff=[(tf[i],yf[i])for i in range(len(tf))if tc<=tf[i]<=tc+5]
-     if len(ff)>=3:
-      eq=ff[0][1];kw=[p[1]for p in ff[1:]];fa=[yf[i]for i in range(len(tf))if tf[i]<tc];ag=af(fa[-12:])if fa else l[0]
-      if eq>=max((p[1]for p in ff))-1e-09 and af(kw)<eq-.4*max(.05,eq-ag):
-       bs,_w,_n=ab(at,ay,aw,tc+6,at[-1]+1)
-       if bs is None or bs-l[0]<max(.13,3.5*aa):au=None;
-   if au is not None:al=ef(tf,yf,o,tc,t2,wr,aa,at,ay,aw,aq);al=min(max(al,t[0]),t[-1]);dc=me;
- cj=None
- if au is not None:
-  ny,ih,lw,lf,lx,kl,ii=au;km,ly,kn,lz=ce(at,ay,aw,ih,al if al is not None else lw,lf,lx,aa,dk=3)
-  if km is not None:
-   cj=(kn,al if al is not None else lw,lf,lx,km)
-  else:cj=(ih,lw,lf,lx,kl);
- else:cj=(0,at[0],None,0,nu);
- ga=[el[i]!=ya[i]for i in range(len(ta))if not gl[i]]
- if cl is not None:
+     ff=G(H(h[bl(h,e):br(h,e+5)],u[bl(h,e):br(h,e+5)]))
+     if C(ff)>=3:
+      eq=ff[0][1];kw=[p[1]for p in ff[1:]];fa=u[:bl(h,e)];q=bo(fa[-12:],.5)if fa else l[0]
+      if eq>=D((p[1]for p in ff))-1e-09 and bo(kw,.5)<eq-.4*D(.05,eq-q):
+       bs,_w,_n=AB(e+6,T+1)
+       if bs is L or bs-l[0]<D(.13,3.5*aa):au=L;
+   if au is not L:al=ef(h,u,o,e,f,j,aa,at,ay,aw,aq);al=F(D(al,t[0]),t[-1]);dc=me;
+ if au is not L:
+  ny,ih,lw,lf,lx,kl,ii=au;ag=al if al is not L else lw;km,ly,kn,lz=CE(ih,ag,lf,lx,3);cj=(kn,ag,lf,lx,km)if km is not L else(ih,lw,lf,lx,kl)
+ else:cj=(0,A0,L,0,nu);
+ ga=[a!=b for a,b,g in H(el,ya,gl)if not g]
+ if cl is not L:
   bq=False
-  if au is not None and al is not None and(al<cl-5):
-   me,o,tc,t2,wr,l,bj=au;mz,ly,mf,lz=ce(at,ay,aw,o,al,t2,wr,aa,dk=3)
-   if mz is not None:l,o,tc=(mz,mf,al);
-   lg=l[1]if o in(1,3,2)else bg(o,l,at[-1]-tc);ij=al+.5*(cl-al);ec,_w,_n=ab(at,ay,aw,al,ij);do,_w,_n=ab(at,ay,aw,ij,cl);ko=bi(o,l,tc,t2,wr,cl)-l[0]
-   if ec is not None and do is not None and(lg>0)and(ec>=l[0]+.12*lg)and(do>=l[0]+.28*lg)and(ko>=.18*lg):bq=True;
-  if not bq:return(4,None,cj,tf,yf,ga,ta,ya,gl,ex);
- if dc==3:return(3,None,cj,tf,yf,ga,ta,ya,gl,ex);
- return(dc,al,cj,tf,yf,ga,ta,ya,gl,ex)
-def main():
- hz=os.environ.get('MAKEFUN_INPUT_DIR','/input');gp=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
- try:jy=sorted(os.listdir(hz));
+  if au is not L and al is not L and(al<cl-5):
+   me,o,e,f,j,l,bj=au;mz,ly,mf,lz=CE(o,al,f,j,3)
+   if mz is not L:l,o,e=(mz,mf,al);
+   lg=l[1]if o in(1,3,2)else bg(o,l,T-e);ij=al+.5*(cl-al);ec,_w,_n=AB(al,ij);do,_w,_n=AB(ij,cl);ko=bi(o,l,e,f,j,cl)-l[0]
+   if ec is not L and do is not L and(lg>0)and(ec>=l[0]+.12*lg)and(do>=l[0]+.28*lg)and(ko>=.18*lg):bq=True;
+  if not bq:return(4,L,cj,h,u,ga,k,ya,gl,ex);
+ return(dc,al,cj,h,u,ga,k,ya,gl,ex)
+def a():
+ e=os.environ.get('MAKEFUN_INPUT_DIR','/input');c=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
+ try:h=E(os.listdir(e));
  except OSError:return;
- os.makedirs(gp,exist_ok=True)
- for iz in jy:
-  if not iz.endswith('.in'):continue;
-  with open(os.path.join(hz,iz),'r',encoding='utf-8')as f:kp=json.load(f);
-  t=[float(x)for x in kp['timestamps']];v=[float(x)for x in kp['values']];dc,al=solve(t,v);bc={'label':('sustained_rise','step_stable','spike_recovery','no_change','insufficient_data')[dc],'onset_time':round(al,4)if al is not None else None}
-  with open(os.path.join(gp,iz[:-3]+'.out'),'w',encoding='utf-8')as f:f.write(json.dumps(bc)+'\n');
-if __name__=='__main__':main();
+ os.makedirs(c,exist_ok=True)
+ for a in h:
+  if a.endswith('.in'):
+   b=json.load(open(os.path.join(e,a)));g,d=j(G(map(float,b['timestamps'])),G(map(float,b['values'])));i={'label':('sustained_rise','step_stable','spike_recovery','no_change','insufficient_data')[g],'onset_time':round(d,4)if d is not L else L}
+   with open(os.path.join(c,a[:-3]+'.out'),'w')as f:f.write(json.dumps(i)+'\n');
+if __name__=='__main__':a();
